@@ -447,7 +447,14 @@ $articleSitemapEntries = ($articles | ForEach-Object {
 "@
 }) -join "`n"
 
-$cityPages = @("architects-islamabad", "architects-rawalpindi", "architects-lahore") | Where-Object { Test-Path (Join-Path $root "$_.html") }
+$cityPages = @(
+  "architects-islamabad",
+  "architects-rawalpindi",
+  "architects-lahore",
+  "1-kanal-house-design-islamabad",
+  "10-marla-house-design-islamabad",
+  "farmhouse-architects-islamabad"
+) | Where-Object { Test-Path (Join-Path $root "$_.html") }
 $citySitemapEntries = ($cityPages | ForEach-Object {
   @"
   <url>

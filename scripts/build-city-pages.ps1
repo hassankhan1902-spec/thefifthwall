@@ -322,7 +322,7 @@ $projectsSection
         <div>
           <span class="eyebrow">Plot Sizes</span>
           <h2 class="section-title">From 5 Marla to 4 Kanal+</h2>
-          <p>We design for every standard plot size: 5 Marla, 7 Marla, 10 Marla, 1 Kanal, 2 Kanal, and larger farmhouses and estates. For each plot we plan around the setbacks, sun orientation and how you actually live.</p>
+          <p>We design for every standard plot size: 5 Marla, 7 Marla, <a href="/10-marla-house-design-islamabad" style="color:var(--br); text-decoration:underline;">10 Marla</a>, <a href="/1-kanal-house-design-islamabad" style="color:var(--br); text-decoration:underline;">1 Kanal</a>, <a href="/farmhouse-architects-islamabad" style="color:var(--br); text-decoration:underline;">2 Kanal, and larger farmhouses &amp; estates</a>. For each plot we plan around the setbacks, sun orientation and how you actually live.</p>
           <p>Want an early budget? Our <a href="/cost-estimator" style="color:var(--br); text-decoration:underline;">construction cost estimator</a> gives you an indicative turnkey range based on plot size and finish level.</p>
         </div>
         <div>
