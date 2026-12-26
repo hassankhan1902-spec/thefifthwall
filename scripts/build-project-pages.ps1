@@ -19,7 +19,7 @@ $projects = @(
     name = "House 923 · Naval Anchorage"
     city = "Islamabad"
     title = "House 923 Naval Anchorage Islamabad | Villa Case Study"
-    desc = "Inside House 923 in Naval Anchorage, Islamabad: a completed 1 Kanal modern villa with cantilevered canopies, double-height foyer & travertine interiors."
+    desc = "Inside House 923 in Naval Anchorage, Islamabad: a 1 Kanal modern villa with cantilevered canopies, double-height foyer & travertine baths."
     category = "Residential Architecture &amp; Turnkey Interiors"
     location = "Naval Anchorage, Islamabad"
     scope = "Full Architecture, Society Approvals &amp; Turnkey Interior Fit-Out"
@@ -55,7 +55,7 @@ $projects = @(
     name = "Office G-9 Markaz"
     city = "Islamabad"
     title = "Office G-9 Markaz Islamabad | Corporate Interior Case Study"
-    desc = "Executive corporate office & walnut library interior architecture in G-9 Markaz, Islamabad—acoustic glass partitions, custom joinery & lighting by The Fifth Wall."
+    desc = "Executive corporate office & walnut library interior in G-9 Markaz, Islamabad with acoustic glass partitions & custom lighting by The Fifth Wall."
     category = "Corporate Headquarters &amp; Executive Interiors"
     location = "G-9 Markaz, Islamabad"
     scope = "Executive Space Planning, Acoustic Partitions, Custom Joinery &amp; Lighting"
@@ -88,7 +88,7 @@ $projects = @(
     name = "Osama House · Lahore"
     city = "Lahore"
     title = "Osama House Lahore | Luxury Villa Interior Case Study"
-    desc = "Inside Osama House in Lahore: sculptural curved marble staircase, velvet acoustic lounge panels, formal dining & master suite interiors by The Fifth Wall."
+    desc = "Inside Osama House in Lahore: sculptural curved marble staircase, velvet acoustic lounge, formal dining & master suite by The Fifth Wall."
     category = "Luxury Villa Interior Architecture"
     location = "Lahore, Punjab"
     scope = "Complete Interior Architecture, Custom Furniture, Staircase &amp; Lighting Design"
@@ -122,7 +122,7 @@ $projects = @(
     name = "Mehak Salon &amp; Academy · Swat"
     city = "Swat, KPK"
     title = "Mehak Salon & Academy Swat | Commercial Architecture Study"
-    desc = "Multi-storey luxury salon & beauty academy in Swat, KPK: curved micro-cement arches, fluted panels, custom brass styling islands & cafe bar by The Fifth Wall."
+    desc = "Multi-storey luxury salon & beauty academy in Swat, KPK featuring curved micro-cement arches, custom brass styling islands & client cafe."
     category = "Commercial Architecture &amp; Flagship Salon Fit-Out"
     location = "Swat, Khyber Pakhtunkhwa (KPK)"
     scope = "Facade Redesign, Multi-Level Spatial Flow, Custom Brass Millwork &amp; Lighting"
@@ -311,10 +311,20 @@ $imageObjectsLd
     .footer-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
     .footer-row a:hover { color:var(--br-light); }
     @media (max-width:920px) {
-      .nav-menu { display:none; }
+      
       .fact-grid { grid-template-columns:1fr 1fr; }
       .two-col, .gal-grid, .other-grid { grid-template-columns:1fr; }
       .gal-item img { height:260px; }
+    }
+    @media (max-width: 960px) {
+      .nav-inner { height:auto; padding:10px 20px 8px; flex-wrap:wrap; row-gap:8px; }
+      .logo-img { height:36px; }
+      .nav-inner > nav { order:3; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 0 4px; }
+      .nav-inner > nav::-webkit-scrollbar { display:none; }
+      .nav-menu { display:flex !important; gap:6px; width:max-content; }
+      .nav-menu a { font-size:0.70rem; letter-spacing:0.08em; white-space:nowrap; padding:5px 12px; background:rgba(31,31,31,0.04); border:1px solid rgba(31,31,31,0.08); border-radius:20px; color:var(--ch); display:inline-block; }
+      .nav-menu a:hover, .nav-menu a.active { background:var(--ch); color:#fff; border-color:var(--ch); }
+      .nav-inner > .btn, .nav-inner > .btn-cta { padding:7px 14px; font-size:0.68rem; border-radius:20px; }
     }
   </style>
 </head>

@@ -1,4 +1,4 @@
-# Generates local SEO landing pages: /architects-islamabad, /architects-rawalpindi, /architects-lahore
+﻿# Generates local SEO landing pages: /architects-islamabad, /architects-rawalpindi, /architects-lahore
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
@@ -241,10 +241,20 @@ $faqLd
     .footer-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
     .footer-row a:hover { color:var(--br-light); }
     @media (max-width:900px) {
-      .nav-menu { display:none; }
+      
       .hero-grid, .two-col { grid-template-columns:1fr; gap:32px; }
       .hero-media img { height:300px; }
       .svc-grid, .link-grid, .proj-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width: 960px) {
+      .nav-inner { height:auto; padding:10px 20px 8px; flex-wrap:wrap; row-gap:8px; }
+      .logo-img { height:36px; }
+      .nav-inner > nav { order:3; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 0 4px; }
+      .nav-inner > nav::-webkit-scrollbar { display:none; }
+      .nav-menu { display:flex !important; gap:6px; width:max-content; }
+      .nav-menu a { font-size:0.70rem; letter-spacing:0.08em; white-space:nowrap; padding:5px 12px; background:rgba(31,31,31,0.04); border:1px solid rgba(31,31,31,0.08); border-radius:20px; color:var(--ch); display:inline-block; }
+      .nav-menu a:hover, .nav-menu a.active { background:var(--ch); color:#fff; border-color:var(--ch); }
+      .nav-inner > .btn, .nav-inner > .btn-cta { padding:7px 14px; font-size:0.68rem; border-radius:20px; }
     }
   </style>
 </head>
