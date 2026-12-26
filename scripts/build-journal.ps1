@@ -446,6 +446,18 @@ $articleSitemapEntries = ($articles | ForEach-Object {
 "@
 }) -join "`n"
 
+$cityPages = @("architects-islamabad", "architects-rawalpindi", "architects-lahore") | Where-Object { Test-Path (Join-Path $root "$_.html") }
+$citySitemapEntries = ($cityPages | ForEach-Object {
+  @"
+  <url>
+    <loc>https://thefifthwall.pk/$_</loc>
+    <lastmod>$today</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+"@
+}) -join "`n"
+
 $sitemap = @"
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -473,6 +485,7 @@ $sitemap = @"
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+$citySitemapEntries
 $articleSitemapEntries
 </urlset>
 "@
