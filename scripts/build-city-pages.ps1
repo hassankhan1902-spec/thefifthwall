@@ -138,7 +138,8 @@ $cards
   <link rel="preload" as="image" href="$($c.hero)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 
   <script type="application/ld+json">
   {
@@ -250,7 +251,7 @@ $faqLd
 <body>
   <header class="site-header">
     <div class="nav-inner">
-      <a href="/" aria-label="The Fifth Wall Homepage"><img src="/images/brand/the-fifth-wall-logo-transparent.png" alt="The Fifth Wall Architecture Studio Logo" class="logo-img" width="980" height="550"></a>
+      <a href="/" aria-label="The Fifth Wall Homepage"><img src="/images/brand/the-fifth-wall-logo-transparent.png" alt="The Fifth Wall Architecture Studio Logo" class="logo-img" width="400" height="224"></a>
       <nav aria-label="Primary Navigation">
         <ul class="nav-menu">
           <li><a href="/#about">Studio</a></li>
