@@ -65,7 +65,6 @@ $cities = @(
     authority = "We prepare architectural drawings to the requirements of the <strong>Lahore Development Authority (LDA)</strong>, <strong>DHA Lahore</strong> and <strong>Bahria Town Lahore</strong>, and coordinate with local structural engineers so your submission set is ready for approval."
     delivery = "For Lahore projects we provide architecture, interior design, 3D visualisation, construction drawings and bespoke joinery design, with site visits scheduled at key construction stages."
     projects = @(
-      @{ name = "Mehak Salon &amp; Academy &middot; Lahore"; type = "Commercial Architecture &amp; Flagship Interiors"; img = "/images/projects/mehak-salon/project-mehak-salon.jpg" },
       @{ name = "Osama House &middot; Lahore"; type = "Luxury Villa Interior Architecture"; img = "/images/projects/osama-house/project-osama-house.jpg" }
     )
     faqs = @(
@@ -216,7 +215,7 @@ $faqLd
     .svc-card:hover { border-color:var(--br); transform:translateY(-3px); }
     .svc-card h3 { font-family:var(--serif); font-size:1.35rem; font-weight:500; margin-bottom:8px; color:var(--ch-dark); }
     .svc-card p { font-size:0.92rem; color:var(--sg); }
-    .proj-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    .proj-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,560px)); gap:24px; }
     .proj-card { background:var(--wh); border:1px solid var(--border); overflow:hidden; }
     .proj-card img { width:100%; height:300px; object-fit:cover; }
     .proj-body { padding:18px 22px; }
