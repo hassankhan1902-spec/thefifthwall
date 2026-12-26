@@ -1197,7 +1197,7 @@
             </p>
             <div class="featured-story-footer">
               <span class="author-signature" id="featAuthor">The Fifth Wall Studio</span>
-              <span class="read-more-link">Read Monograph &rarr;</span>
+              <a id="featReadLink" href="/journal/designing-1-kanal-luxury-residences-in-islamabad" class="read-more-link">Read Monograph &rarr;</a>
             </div>
           </div>
         </article>
@@ -1211,6 +1211,18 @@
           <div class="loading-state" id="loadingState">
             Fetching studio monographs from repository...
           </div>
+          <noscript>
+            <ul style="list-style:none; display:grid; gap:14px;">
+              <li><a href="/journal/architecture-style-calculator">The Construction &amp; Architecture Style Calculator</a></li>
+              <li><a href="/journal/warm-architecture">Warm Architectural Minimalism: How to Design a Modern Luxury Home in Islamabad</a></li>
+              <li><a href="/journal/navigating-cda-building-byelaws-islamabad">Navigating CDA Building Byelaws in Islamabad</a></li>
+              <li><a href="/journal/designing-1-kanal-luxury-residences-in-islamabad">Designing 1 Kanal Luxury Residences in Islamabad</a></li>
+              <li><a href="/journal/turnkey-contracting-vs-item-rate-grey-structure">Turnkey Contracting vs. Item-Rate Grey Structure: The True Cost of Building in Pakistan</a></li>
+              <li><a href="/journal/navigating-cda-rda-dha-building-regulations-2026">Navigating CDA, RDA &amp; DHA Building Regulations (2026 Edition)</a></li>
+              <li><a href="/journal/monolithic-travertine-and-rift-cut-walnut">Monolithic Travertine &amp; Rift-Cut Walnut: Sourcing Tactile Materiality for Pakistani Interiors</a></li>
+              <li><a href="/journal/seismic-zone-2b-3-engineering-in-islamabad">Seismic Zone 2B/3 Engineering in Islamabad</a></li>
+            </ul>
+          </noscript>
         </div>
       </div>
     </section>
@@ -1734,6 +1746,23 @@
       applyFilters();
     }
 
+    const STANDALONE_SLUGS = new Set([
+      'architecture-style-calculator',
+      'warm-architecture',
+      'navigating-cda-building-byelaws-islamabad',
+      'designing-1-kanal-luxury-residences-in-islamabad',
+      'turnkey-contracting-vs-item-rate-grey-structure',
+      'navigating-cda-rda-dha-building-regulations-2026',
+      'monolithic-travertine-and-rift-cut-walnut',
+      'seismic-zone-2b-3-engineering-in-islamabad'
+    ]);
+
+    function getStandaloneUrl(art) {
+      if (!art || !art.id) return null;
+      const cleanSlug = art.id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
+      return STANDALONE_SLUGS.has(cleanSlug) ? `/journal/${cleanSlug}` : null;
+    }
+
     function populateFeaturedHero(art) {
       const featSection = document.getElementById('featuredStorySection');
       const card = document.getElementById('featuredStoryCard');
@@ -1771,7 +1800,15 @@
       document.getElementById('featExcerpt').textContent = art.excerpt;
       document.getElementById('featAuthor').textContent = art.author;
 
-      card.onclick = () => openArticleReader(art.id);
+      const featUrl = getStandaloneUrl(art);
+      const featReadLink = document.getElementById('featReadLink');
+      if (featReadLink && featUrl) {
+        featReadLink.href = featUrl;
+      }
+      card.onclick = () => {
+        if (featUrl) { window.location.href = featUrl; }
+        else { openArticleReader(art.id); }
+      };
       featSection.style.display = 'block';
     }
 
@@ -1784,8 +1821,11 @@
       el.setAttribute('tabindex', '0');
       el.setAttribute('aria-label', `Read article: ${art.title}`);
 
-      el.addEventListener('click', () => {
-        openArticleReader(art.id);
+      const standaloneUrl = getStandaloneUrl(art);
+      el.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('a')) return;
+        if (standaloneUrl) { window.location.href = standaloneUrl; }
+        else { openArticleReader(art.id); }
       });
 
       let mediaHtml = '';
@@ -1823,7 +1863,9 @@
           <p class="blog-card-excerpt">${escapeHtml(art.excerpt)}</p>
           <div class="blog-card-footer">
             <span class="blog-card-author">${escapeHtml(art.author)}</span>
-            <span class="blog-card-cta">Read Article &rarr;</span>
+            ${standaloneUrl
+              ? `<a href="${standaloneUrl}" class="blog-card-cta">Read Article &rarr;</a>`
+              : `<span class="blog-card-cta">Read Article &rarr;</span>`}
           </div>
         </div>
       `;
