@@ -13,7 +13,7 @@ $cities = @(
     desc  = "Islamabad architecture & interior studio. Custom 1 & 2 Kanal homes, CDA & DHA approvals, and turnkey construction across F, E & G sectors."
     h1 = "Architects &amp; Interior Designers in Islamabad"
     eyebrow = "Islamabad Headquarters"
-    intro = "The Fifth Wall is headquartered in Islamabad. We design and deliver bespoke residences, commercial interiors and turnkey builds across the capital, so you work with one studio from the first sketch and the CDA or DHA submission all the way to the final interior finish."
+    intro = "The Fifth Wall is headquartered at 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad. We design and deliver bespoke residences, commercial interiors and turnkey builds across the capital, so you work with one studio from the first sketch and the CDA or DHA submission all the way to the final interior finish."
     hero = "/images/projects/house-923/house-923-exterior.jpg"
     heroAlt = "House 923 in Naval Anchorage, Islamabad, a contemporary residence designed by The Fifth Wall"
     areas = @("E-7, F-6, F-7 &amp; F-8", "F-10 &amp; F-11", "G-9, G-10 &amp; G-11", "DHA Islamabad", "Naval Anchorage", "Bahria Town Islamabad", "Gulberg Greens", "B-17 &amp; Park Enclave")
@@ -37,7 +37,7 @@ $cities = @(
     desc  = "Rawalpindi architects for custom homes in Bahria Town, DHA & Askari. RDA approvals, interiors, and turnkey construction from our twin-city studio."
     h1 = "Architects &amp; Interior Designers in Rawalpindi"
     eyebrow = "Twin-City Practice"
-    intro = "Rawalpindi is right next door to our Islamabad studio, so you get the same hands-on team from concept to completion. That includes regular site visits, close supervision of contractors and one point of accountability for design, approvals and interiors."
+    intro = "Rawalpindi is right next door to our F-11 Markaz, Islamabad studio, so you get the same hands-on team from concept to completion. That includes regular site visits, close supervision of contractors and one point of accountability for design, approvals and interiors."
     hero = "/images/projects/osama-house/project-osama-house.jpg"
     heroAlt = "Contemporary luxury residence designed by The Fifth Wall architecture studio"
     areas = @("Bahria Town (all phases)", "DHA Phase I &amp; II", "Askari Housing Schemes", "Gulraiz &amp; Chaklala Scheme III", "Satellite Town", "Saddar &amp; Cantonment areas", "PWD &amp; Police Foundation", "Adyala &amp; Chakri Road")
@@ -165,7 +165,7 @@ $cards
       "name": "The Fifth Wall",
       "url": "https://thefifthwall.pk/",
       "telephone": "+923437761250",
-      "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressRegion": "Islamabad Capital Territory", "addressCountry": "PK" }
+      "address": { "@type": "PostalAddress", "streetAddress": "2nd Floor, Olympus Mall, F-11 Markaz", "addressLocality": "Islamabad", "addressRegion": "Islamabad Capital Territory", "postalCode": "44000", "addressCountry": "PK" }
     }
   }
   </script>
@@ -355,7 +355,7 @@ $articleHtml
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <span>&copy; 2026 The Fifth Wall Architecture Studio &bull; Islamabad, Pakistan</span>
+      <span>&copy; 2026 The Fifth Wall Architecture Studio &bull; 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad, 44000</span>
       <span><a href="/architects-islamabad">Islamabad</a> &middot; <a href="/architects-rawalpindi">Rawalpindi</a> &middot; <a href="/architects-lahore">Lahore</a> &middot; <a href="/services">Services</a> &middot; <a href="/blog">Journal</a></span>
     </div>
   </footer>
