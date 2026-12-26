@@ -227,7 +227,7 @@ foreach ($proj in $projects) {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thefifthwall.pk/" },
-      { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://thefifthwall.pk/#portfolio" },
+      { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://thefifthwall.pk/portfolio" },
       { "@type": "ListItem", "position": 3, "name": "$(EscJ $plainName)", "item": "$url" }
     ]
   }
@@ -336,7 +336,7 @@ $imageObjectsLd
         <ul class="nav-menu">
           <li><a href="/#about">Studio</a></li>
           <li><a href="/services">Services</a></li>
-          <li><a href="/#portfolio">Featured Work</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
           <li><a href="/cost-estimator">Cost Estimator</a></li>
           <li><a href="/blog">Journal</a></li>
           <li><a href="/#contact">Contact</a></li>
@@ -349,7 +349,7 @@ $imageObjectsLd
   <main>
     <section class="proj-hero">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#portfolio">Portfolio</a> / <span>$($proj.name)</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/portfolio">Portfolio</a> / <span>$($proj.name)</span></nav>
         <span class="eyebrow">$($proj.category)</span>
         <h1>$($proj.name)</h1>
         <p class="lead">$(EscH $proj.lead)</p>

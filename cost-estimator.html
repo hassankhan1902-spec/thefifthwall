@@ -1595,7 +1595,7 @@
         <ul class="nav-menu">
           <li class="nav-item"><a href="/#about">Studio</a></li>
           <li class="nav-item"><a href="/services">Services</a></li>
-          <li class="nav-item"><a href="/#portfolio">Featured Work</a></li>
+          <li class="nav-item"><a href="/portfolio">Featured Work</a></li>
           <li class="nav-item"><a href="/cost-estimator" class="active">Cost Estimator</a></li>
           <li class="nav-item"><a href="/#process">Process</a></li>
           <li class="nav-item"><a href="/#reviews">Reviews</a></li>
@@ -2001,10 +2001,18 @@
               * Indicative turnkey benchmark based on prevailing construction market rates across major Pakistani urban centers (Islamabad, Rawalpindi, Lahore, and premier societies). Actual costs vary according to soil conditions, imported vs local marble specifications, and custom joinery requirements. A precise BOQ follows your discovery consultation.
             </p>
 
+            <div style="margin: 18px auto 20px; max-width: 520px; text-align: left;">
+              <label for="est-society-input" style="display:block; font-size:0.70rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--br-light); margin-bottom:6px;">Optional: Your City, Sector, or Housing Society (Included in Summary)</label>
+              <input type="text" id="est-society-input" placeholder="e.g. DHA Phase 2 Islamabad, Bahria Town Phase 8, CDA F-11, Gulberg Greens..." oninput="calculateBudget()" style="width:100%; padding:11px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); color:#fff; font-family:inherit; font-size:0.88rem; border-radius:2px;">
+            </div>
+
             <div class="estimator-actions-row">
               <a id="cta-wa" href="https://wa.me/923437761250?text=Hi%20The%20Fifth%20Wall!%20I%20used%20your%20Project%20Cost%20Estimator%20for%20my%2010%20Marla%20plot%20(35'%20%C3%97%2070'%20%C2%B7%202%2C450%20sqft)%20with%20~4%2C200%20sqft%20covered%20area%20in%20the%20The%20Modern%20Minimalist%20aesthetic.%20The%20indicative%20ballpark%20is%20%E2%82%A8%202.85%20Crore%20(~%E2%82%A8%206%2C786%20%2F%20sqft).%20Can%20we%20schedule%20an%20initial%20discovery%20consultation%3F" target="_blank" rel="noopener noreferrer" class="btn-cta btn-estimator-primary">
                 Discuss Estimate on WhatsApp &rarr;
               </a>
+              <button type="button" id="cta-copy-est" onclick="copyEstimateSummary()" class="btn-cta btn-cta-outline" style="cursor:pointer;">
+                Copy Estimate Summary
+              </button>
               <a id="cta-behance" href="https://www.behance.net/thefifthwallarch" target="_blank" rel="noopener noreferrer" class="btn-cta btn-cta-outline">
                 View The Modern Minimalist Mood Board
               </a>
@@ -2225,7 +2233,7 @@
             <li><a href="/">Home</a></li>
             <li><a href="/#about">Studio Ethos</a></li>
             <li><a href="/services">Services</a></li>
-            <li><a href="/#portfolio">Featured Work</a></li>
+            <li><a href="/portfolio">Featured Work</a></li>
             <li><a href="/cost-estimator">Cost Estimator</a></li>
             <li><a href="/blog">Studio Journal</a></li>
             <li><a href="/#process">Methodology</a></li>
@@ -2513,8 +2521,27 @@
       }
       if (specBylaw) specBylaw.textContent = cfg.bylaw;
 
-      // WhatsApp message with specific sqft choices & basement mention
-      const msg = encodeURIComponent(`Hi The Fifth Wall! I used your Project Cost Estimator for my ${activePlot.label} plot (${pureDims} · ${activePlot.plotSqft.toLocaleString('en-PK')} sqft) with ~${cfg.coveredSqft.toLocaleString('en-PK')} sqft covered area (${basementLabel}) in the ${activeVibe.name} aesthetic. The indicative ballpark is ${formatPKR(target)} (~₨ ${ratePerSqft.toLocaleString('en-PK')} / sqft). Can we schedule an initial discovery consultation?`);
+      // Build structured WhatsApp & clipboard summary including Grey/Interior split & optional society
+      const societyVal = (document.getElementById('est-society-input')?.value || '').trim();
+      const locLine = societyVal ? \n• Location / Society:  : '';
+      window.__latestEstimateSummary =
+        The Fifth Wall — Turnkey Cost Estimate\n +
+        • Plot Size:  ( ·  sqft)\n +
+        • Covered Area: ~ sqft ()\n +
+        • Aesthetic Tier: \n +
+        • Indicative Total:  (~₨  / sqft)\n +
+          — Grey Structure (48%):  (~₨ /sqft)\n +
+          — Interior & Finishes (52%):  (~₨ /sqft)\n +
+        Studio: 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad · +92 343 776 1250 · https://thefifthwall.pk/cost-estimator;
+
+      const waText =
+        Hi The Fifth Wall! I calculated an indicative estimate on your website:\n +
+        • Plot:  ()\n +
+        • Covered Area: ~ sqft ()\n +
+        • Style: \n +
+        • Estimated Budget:  (~₨ /sqft | Grey: , Finishes: )\n\n +
+        Can we schedule a discovery consultation?;
+      const msg = encodeURIComponent(waText);
       const ctaWa = document.getElementById('cta-wa');
       if (ctaWa) ctaWa.href = 'https://wa.me/923437761250?text=' + msg;
 
@@ -2701,6 +2728,28 @@
 
     // Initialize Estimator
     updateEstimator();
+      function copyEstimateSummary() {
+      const txt = window.__latestEstimateSummary || '';
+      if (!txt) return;
+      const btn = document.getElementById('cta-copy-est');
+      const done = () => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = 'Copied Estimate Summary ✓';
+        setTimeout(() => { btn.textContent = 'Copy Estimate Summary'; }, 2400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    }
   </script>
 </body>
 </html>
