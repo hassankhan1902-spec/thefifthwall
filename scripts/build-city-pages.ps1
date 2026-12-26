@@ -59,12 +59,15 @@ $cities = @(
     h1 = "Architects &amp; Interior Designers for Lahore"
     eyebrow = "Lahore Commissions"
     intro = "Lahore homeowners and developers work with The Fifth Wall for bespoke residential architecture and luxury interiors. We deliver full design packages, photorealistic 3D visualisation and construction drawings, and we coordinate with your chosen contractor through scheduled site visits."
-    hero = "/images/projects/house-923/house-923-tv-lounge.jpg"
-    heroAlt = "Luxury interior lounge designed by The Fifth Wall architecture and interior studio"
+    hero = "/images/projects/osama-house/osama-house-lounge.jpg"
+    heroAlt = "Osama House luxury interior lounge in Lahore designed by The Fifth Wall"
     areas = @("DHA Lahore (all phases)", "Bahria Town Lahore", "Gulberg", "Model Town", "Johar Town", "Lake City", "Valencia &amp; State Life", "Raiwind Road farmhouses")
     authority = "We prepare architectural drawings to the requirements of the <strong>Lahore Development Authority (LDA)</strong>, <strong>DHA Lahore</strong> and <strong>Bahria Town Lahore</strong>, and coordinate with local structural engineers so your submission set is ready for approval."
     delivery = "For Lahore projects we provide architecture, interior design, 3D visualisation, construction drawings and bespoke joinery design, with site visits scheduled at key construction stages."
-    projects = @()
+    projects = @(
+      @{ name = "Mehak Salon &amp; Academy &middot; Lahore"; type = "Commercial Architecture &amp; Flagship Interiors"; img = "/images/projects/mehak-salon/project-mehak-salon.jpg" },
+      @{ name = "Osama House &middot; Lahore"; type = "Luxury Villa Interior Architecture"; img = "/images/projects/osama-house/project-osama-house.jpg" }
+    )
     faqs = @(
       @{ q = "Do you design houses in DHA Lahore and Bahria Town Lahore?"; a = "Yes. We design custom residences and luxury interiors for DHA Lahore, Bahria Town Lahore, Gulberg, Model Town, Lake City and other Lahore communities." },
       @{ q = "How do you manage Lahore projects from Islamabad?"; a = "Design development, 3D visualisation and drawings are produced in our studio and reviewed with you online or in person. We then coordinate with your local contractor and visit the site at key construction stages." },
