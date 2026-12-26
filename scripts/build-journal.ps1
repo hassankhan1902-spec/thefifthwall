@@ -466,6 +466,17 @@ $citySitemapEntries = ($cityPages | ForEach-Object {
 "@
 }) -join "`n"
 
+$projectSitemapEntries = (Get-ChildItem (Join-Path $root "projects\*.html") -ErrorAction SilentlyContinue | ForEach-Object {
+  @"
+  <url>
+    <loc>https://thefifthwall.pk/projects/$($_.BaseName)</loc>
+    <lastmod>$today</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+"@
+}) -join "`n"
+
 $sitemap = @"
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -494,6 +505,7 @@ $sitemap = @"
     <priority>0.8</priority>
   </url>
 $citySitemapEntries
+$projectSitemapEntries
 $articleSitemapEntries
 </urlset>
 "@

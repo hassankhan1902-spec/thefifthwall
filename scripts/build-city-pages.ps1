@@ -20,8 +20,8 @@ $cities = @(
     authority = "Our in-house team prepares and follows up on submission drawings for the <strong>Capital Development Authority (CDA)</strong> and housing authorities such as <strong>DHA Islamabad</strong> and <strong>Naval Anchorage</strong>. We plan setbacks, covered area, basements and height from day one, which keeps approval delays to a minimum."
     delivery = "As our home city, Islamabad gets our full service: architecture, structural coordination, interiors, landscape, custom joinery and on-site turnkey supervision."
     projects = @(
-      @{ name = "House 923 &middot; Naval Anchorage"; type = "Residential Architecture &amp; Interiors"; img = "/images/projects/house-923/project-house-923.jpg" },
-      @{ name = "Office G-9 Markaz"; type = "Corporate Interior Architecture"; img = "/images/projects/office-g9/project-office-g9.jpg" }
+      @{ name = "House 923 &middot; Naval Anchorage"; type = "Residential Architecture &amp; Interiors"; img = "/images/projects/house-923/project-house-923.jpg"; href = "/projects/house-923-naval-anchorage-islamabad" },
+      @{ name = "Office G-9 Markaz"; type = "Corporate Interior Architecture"; img = "/images/projects/office-g9/project-office-g9.jpg"; href = "/projects/office-g9-markaz-islamabad" }
     )
     faqs = @(
       @{ q = "Do you handle CDA building plan approval in Islamabad?"; a = "Yes. We prepare architectural submission drawings that comply with the CDA building regulations, coordinate the structural and services drawings, and support you through the approval process before construction starts." },
@@ -65,7 +65,7 @@ $cities = @(
     authority = "We prepare architectural drawings to the requirements of the <strong>Lahore Development Authority (LDA)</strong>, <strong>DHA Lahore</strong> and <strong>Bahria Town Lahore</strong>, and coordinate with local structural engineers so your submission set is ready for approval."
     delivery = "For Lahore projects we provide architecture, interior design, 3D visualisation, construction drawings and bespoke joinery design, with site visits scheduled at key construction stages."
     projects = @(
-      @{ name = "Osama House &middot; Lahore"; type = "Luxury Villa Interior Architecture"; img = "/images/projects/osama-house/project-osama-house.jpg" }
+      @{ name = "Osama House &middot; Lahore"; type = "Luxury Villa Interior Architecture"; img = "/images/projects/osama-house/project-osama-house.jpg"; href = "/projects/osama-house-lahore" }
     )
     faqs = @(
       @{ q = "Do you design houses in DHA Lahore and Bahria Town Lahore?"; a = "Yes. We design custom residences and luxury interiors for DHA Lahore, Bahria Town Lahore, Gulberg, Model Town, Lake City and other Lahore communities." },
@@ -96,7 +96,7 @@ foreach ($c in $cities) {
 
   $projectsSection = ""
   if ($c.projects.Count -gt 0) {
-    $cards = ($c.projects | ForEach-Object { "          <a href=`"/#portfolio`" class=`"proj-card`"><img src=`"$($_.img)`" alt=`"$($_.name -replace '&middot;','-') by The Fifth Wall`" width=`"600`" height=`"420`" loading=`"lazy`"><div class=`"proj-body`"><h3>$($_.name)</h3><span>$($_.type)</span></div></a>" }) -join "`n"
+    $cards = ($c.projects | ForEach-Object { $ph = if ($_.href) { $_.href } else { "/#portfolio" }; "          <a href=`"$ph`" class=`"proj-card`"><img src=`"$($_.img)`" alt=`"$($_.name -replace '&middot;','-') by The Fifth Wall`" width=`"600`" height=`"420`" loading=`"lazy`"><div class=`"proj-body`"><h3>$($_.name)</h3><span>$($_.type)</span></div></a>" }) -join "`n"
     $projectsSection = @"
     <section class="section alt">
       <div class="container">

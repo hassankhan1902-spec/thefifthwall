@@ -176,7 +176,8 @@ foreach ($p in $plots) {
         <span class="eyebrow">Built Case Study</span>
         <h2 class="section-title">$($fp.name)</h2>
         <p style="color:var(--br); font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:12px;">$($fp.meta)</p>
-        <p style="max-width:760px; color:var(--sg); margin-bottom:28px;">$(EscH $fp.summary)</p>
+        <p style="max-width:760px; color:var(--sg); margin-bottom:20px;">$(EscH $fp.summary)</p>
+        <p style="margin-bottom:28px;"><a href="/projects/house-923-naval-anchorage-islamabad" class="btn btn-line">Explore Full House 923 Case Study &rarr;</a></p>
         <div class="gallery-grid">
 $thumbs
         </div>
