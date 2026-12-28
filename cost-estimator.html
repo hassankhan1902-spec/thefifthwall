@@ -11,6 +11,7 @@
   <meta name="geo.region" content="PK-IS">
   <meta name="geo.placename" content="Islamabad">
   <link rel="canonical" href="https://thefifthwall.pk/cost-estimator">
+  <link rel="alternate" type="text/plain" href="https://thefifthwall.pk/llms.txt" title="LLM Studio Briefing">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -37,6 +38,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"></noscript>
 
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does turnkey house construction cost per sqft in Islamabad and Pakistan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indicative turnkey residential construction across Islamabad, Rawalpindi, and Lahore starts around PKR 6,775 to PKR 6,965 per sqft in a Modern Minimalist specification—split ~48% Grey Structure (~PKR 3,250–3,350/sqft) and ~52% Luxury Interior Finishes (~PKR 3,500–3,600/sqft). Standard baselines without basement: 5 Marla (~2,200 sqft) PKR 1.50 Crore, 7 Marla (~3,100 sqft) PKR 2.10 Crore, 10 Marla (~4,200 sqft) PKR 2.85 Crore, 1 Kanal (~5,400 sqft) PKR 3.70 Crore, 2 Kanal (~9,500 sqft) PKR 6.60 Crore, and 4 Kanal+ Farmhouses (~14,000+ sqft) PKR 14.50 Crore+."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Grey Structure and Turnkey construction?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Grey Structure (~48% of budget) covers excavation, foundation, Grade-60 steel rebar and OPC concrete framing, brick masonry, plastering, waterproofing, and concealed MEP piping. Turnkey Finishes (~52% of budget) covers marble/porcelain flooring, custom joinery and kitchens, double-glazed aluminum windows, sanitaryware, ceilings, and architectural lighting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does adding a basement increase house construction cost in Islamabad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Adding a full-footprint basement with RCC retaining walls, subterranean waterproofing tanking, and daylight lightwells increases covered area and turnkey budget from PKR 2.85 Crore to PKR 4.15 Crore on a 10 Marla plot (4,200 -> 6,000 sqft) and from PKR 3.70 Crore to PKR 4.95 Crore on a 1 Kanal plot (5,400 -> 7,200 sqft)."
+        }
+      }
+    ]
+  }
+  </script>
   <!-- JSON-LD Structured Data: Breadcrumbs & WebApplication -->
   <script type="application/ld+json">
   {
@@ -2003,7 +2036,7 @@
 
             <div style="margin: 18px auto 20px; max-width: 520px; text-align: left;">
               <label for="est-society-input" style="display:block; font-size:0.70rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--br-light); margin-bottom:6px;">Optional: Your City, Sector, or Housing Society (Included in Summary)</label>
-              <input type="text" id="est-society-input" placeholder="e.g. DHA Phase 2 Islamabad, Bahria Town Phase 8, CDA F-11, Gulberg Greens..." oninput="calculateBudget()" style="width:100%; padding:11px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); color:#fff; font-family:inherit; font-size:0.88rem; border-radius:2px;">
+              <input type="text" id="est-society-input" placeholder="e.g. DHA Phase 2 Islamabad, Bahria Town Phase 8, CDA F-11, Gulberg Greens..." oninput="updateEstimator()" style="width:100%; padding:11px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); color:#fff; font-family:inherit; font-size:0.88rem; border-radius:2px;">
             </div>
 
             <div class="estimator-actions-row">
@@ -2020,6 +2053,81 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+        <!-- CRAWLABLE REFERENCE BENCHMARK TABLE FOR HOMEOWNERS & AI SEARCH ENGINES -->
+    <section id="cost-benchmark-table" style="padding: 64px 0; background: #FAFAF8; border-top: 1px solid rgba(31,31,31,0.08);" aria-labelledby="benchmark-table-heading">
+      <div class="container">
+        <div style="max-width: 780px; margin: 0 auto 28px; text-align: center;">
+          <span class="section-eyebrow" style="justify-content:center;">Quick Reference Matrix</span>
+          <h2 id="benchmark-table-heading" style="font-family:var(--serif); font-size:clamp(1.9rem, 3.4vw, 2.6rem); font-weight:500; margin-bottom:12px;">
+            Pakistan Turnkey Construction Cost Benchmarks <em>(By Plot Size)</em>
+          </h2>
+          <p style="color:var(--sg); font-size:0.93rem; line-height:1.7;">
+            Direct reference figures for Islamabad (CDA, DHA, Naval Anchorage, Bahria Town, Gulberg Greens), Rawalpindi (RDA, DHA, Bahria), and Lahore in our <strong>Modern Minimalist (1.00&times;)</strong> baseline &mdash; split <strong>48% Grey Structure</strong> and <strong>52% Interior Finishes</strong>.
+          </p>
+        </div>
+        <div style="overflow-x: auto; border: 1px solid rgba(31,31,31,0.12); background: #fff;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; min-width: 680px;">
+            <thead>
+              <tr style="background: #141414; color: #fff; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;">
+                <th style="padding: 14px 16px;">Plot Typology</th>
+                <th style="padding: 14px 16px;">Plot Dimensions</th>
+                <th style="padding: 14px 16px;">Without Basement (G+1)</th>
+                <th style="padding: 14px 16px;">With Full Basement</th>
+                <th style="padding: 14px 16px;">Baseline Rate / Sqft</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E8E6E1;">
+                <td style="padding: 13px 16px; font-weight: 500;">5 Marla</td>
+                <td style="padding: 13px 16px; color: var(--sg);">25' &times; 50' (1,125 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 1.50 Crore</strong> (~2,200 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 2.15 Crore</strong> (~3,100 sqft)</td>
+                <td style="padding: 13px 16px; color: var(--br);">~PKR 6,818 &ndash; 6,935 / sqft</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E8E6E1; background: #FAFAF8;">
+                <td style="padding: 13px 16px; font-weight: 500;">7 Marla</td>
+                <td style="padding: 13px 16px; color: var(--sg);">30' &times; 60' (1,800 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 2.10 Crore</strong> (~3,100 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 3.05 Crore</strong> (~4,400 sqft)</td>
+                <td style="padding: 13px 16px; color: var(--br);">~PKR 6,774 &ndash; 6,932 / sqft</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E8E6E1;">
+                <td style="padding: 13px 16px; font-weight: 500;"><a href="/10-marla-house-design-islamabad" style="color:var(--ch); text-decoration:underline;">10 Marla</a></td>
+                <td style="padding: 13px 16px; color: var(--sg);">35' &times; 70' (2,450 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 2.85 Crore</strong> (~4,200 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 4.15 Crore</strong> (~6,000 sqft)</td>
+                <td style="padding: 13px 16px; color: var(--br);">~PKR 6,786 &ndash; 6,917 / sqft</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E8E6E1; background: #FAFAF8;">
+                <td style="padding: 13px 16px; font-weight: 500;"><a href="/1-kanal-house-design-islamabad" style="color:var(--ch); text-decoration:underline;">1 Kanal</a></td>
+                <td style="padding: 13px 16px; color: var(--sg);">50' &times; 90' (4,500 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 3.70 Crore</strong> (~5,400 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 4.95 Crore</strong> (~7,200 sqft)</td>
+                <td style="padding: 13px 16px; color: var(--br);">~PKR 6,852 &ndash; 6,875 / sqft</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E8E6E1;">
+                <td style="padding: 13px 16px; font-weight: 500;"><a href="/farmhouse-architects-islamabad" style="color:var(--ch); text-decoration:underline;">2 Kanal</a></td>
+                <td style="padding: 13px 16px; color: var(--sg);">75' &times; 120' (9,000 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 6.60 Crore</strong> (~9,500 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 9.40 Crore</strong> (~13,500 sqft)</td>
+                <td style="padding: 13px 16px; color: var(--br);">~PKR 6,947 &ndash; 6,963 / sqft</td>
+              </tr>
+              <tr>
+                <td style="padding: 13px 16px; font-weight: 500;"><a href="/farmhouse-architects-islamabad" style="color:var(--ch); text-decoration:underline;">4 Kanal+ Farmhouse</a></td>
+                <td style="padding: 13px 16px; color: var(--sg);">18,000+ sqft Estate</td>
+                <td style="padding: 13px 16px;"><strong>PKR 14.50 Crore+</strong> (~14,000 sqft)</td>
+                <td style="padding: 13px 16px;"><strong>PKR 18.50 Crore+</strong> (~18,000+ sqft)</td>
+                <td style="padding: 13px 16px; color: var(--br);">~PKR 10,278 &ndash; 10,357 / sqft</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--sg-light); margin-top: 12px; text-align: center;">
+          Aesthetic tier multipliers: Modern Minimalist (1.00&times;) &middot; Japandi Zen (1.05&times;) &middot; Industrial Loft (1.10&times;) &middot; Warm Contemporary (1.15&times;) &middot; Maximalist Glam (1.30&times;) &middot; Neo-Classic Luxury (1.35&times;).
+        </p>
       </div>
     </section>
 

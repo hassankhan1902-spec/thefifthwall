@@ -3,4 +3,30 @@ Allow: /
 Disallow: /admin/
 Disallow: /archive/
 
+# Explicitly welcome AI Search & Generative Answer Engine crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Machine-readable LLM briefings: https://thefifthwall.pk/llms.txt & https://thefifthwall.pk/llms-full.txt
 Sitemap: https://thefifthwall.pk/sitemap.xml

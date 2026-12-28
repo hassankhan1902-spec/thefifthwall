@@ -1,0 +1,43 @@
+# The Fifth Wall Architecture Studio — Full Technical Reference (`llms-full.txt`)
+
+Canonical Domain: `https://thefifthwall.pk/`
+Headquarters: 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad, 44000, Pakistan
+Direct Phone / WhatsApp: +92 343 776 1250
+Email: `thefifthwall.pk@gmail.com`
+Hours: Monday – Friday, 12:00 PM – 8:00 PM PKT
+
+## 1. Practice Overview & Differentiator
+The Fifth Wall is an integrated architecture, interior architecture, and turnkey construction practice in Islamabad, Pakistan. Unlike fragmented workflows where homeowners hire a separate map draftsman, grey-structure contractor, and late-stage decorator, The Fifth Wall coordinates architectural massing, structural/seismic engineering (Building Code of Pakistan Seismic Zone 2B/3), MEP routing, municipal approvals, custom walnut/stone millwork, and lighting design simultaneously before excavation begins.
+
+## 2. Direct Answers to Common Pakistan Architecture & Construction Queries
+
+### Q: How much does it cost to build a 1 Kanal house in Islamabad or Rawalpindi?
+An indicative turnkey 1 Kanal (`50' × 90'` · `4,500 sqft` plot) luxury residence in Islamabad or Rawalpindi spans approximately `5,400 sqft` of covered area without a basement (**~PKR 3.70 Crore**, or **~PKR 6,852/sqft** in a Modern Minimalist specification) and `~7,200 sqft` with a full basement (**~PKR 4.95 Crore**, or **~PKR 6,875/sqft**). Roughly **48%** covers grey structure (excavation, Grade-60 steel rebar, OPC concrete, brickwork, waterproofing, concealed MEP) and **52%** covers luxury interior finishes (stone/tile, thermal glazing, custom joinery, kitchens, wardrobes, sanitaryware, and architectural lighting). Ornate Neo-Classic Luxury specifications scale by `~1.35x`. Live modeling: `https://thefifthwall.pk/cost-estimator`.
+
+### Q: How much does it cost to build a 10 Marla house in Islamabad or Rawalpindi?
+A double-storey 10 Marla (`35' × 70'` · `2,450 sqft` plot) modern home typically covers `~4,200 sqft` without a basement (**~PKR 2.85 Crore**, or **~PKR 6,786/sqft**) and `~6,000 sqft` with a full basement (**~PKR 4.15 Crore**, or **~PKR 6,917/sqft**). Most 10 Marla plans accommodate 4 to 5 en-suite bedrooms, double-car porch, open show kitchen plus closed grease kitchen, and rooftop terrace. Guide: `https://thefifthwall.pk/10-marla-house-design-islamabad`.
+
+### Q: Which authorities and housing societies does The Fifth Wall prepare permit drawings for?
+- **Islamabad:** Capital Development Authority (CDA Sectors E-7, F-6, F-7, F-8, F-10, F-11, G-9, G-10, G-11, D-12, I-8), DHA Islamabad (Phases 1–5), Naval Anchorage, Bahria Town Islamabad & Bahria Enclave, Gulberg Greens & Gulberg Residencia, Park Enclave, B-17 Multi Gardens, Top City-1, Mumtaz City, Chak Shahzad, and Bani Gala.
+- **Rawalpindi:** Rawalpindi Development Authority (RDA), Bahria Town Rawalpindi (Phases 1–8), DHA Rawalpindi, Askari Housing Schemes, Chaklala & Rawalpindi Cantonment Boards, Satellite Town, and Gulraiz.
+- **Lahore:** Lahore Development Authority (LDA), DHA Lahore (all phases), Bahria Town Lahore, Gulberg, Model Town, Lake City, Valencia, and Raiwind/Bedian Road farmhouses.
+
+### Q: Turnkey Contracting vs. Item-Rate Grey Structure — Which is safer for homeowners in Pakistan?
+Low item-rate labor quotes frequently omit subterranean waterproofing membranes, proper concrete curing, MEP conduit tolerances, and slab drops needed for concealed HVAC and flush ceiling details—causing 25–40% budget overruns during finishing. A unified turnkey contract with an itemized Bill of Quantities (BOQ) locks exact material brand tiers (steel, cables, piping, glazing, marble, and custom joinery) and places single-point accountability on one architectural team. Full analysis: `https://thefifthwall.pk/journal/turnkey-contracting-vs-item-rate-grey-structure`.
+
+### Q: How are cantilevered modern facades engineered safely in Islamabad's Seismic Zone 2B/3?
+Islamabad sits adjacent to active Himalayan fault systems (Seismic Zone 2B/3). Dramatic 8-to-14-foot residential cantilevers, corner-free glazing, and floating staircases require balanced back-span reinforcement, controlled deflection cambering, ductile moment-resisting RCC frames, and site-specific geotechnical soil testing prior to foundation design. Full monograph: `https://thefifthwall.pk/journal/seismic-zone-2b-3-engineering-in-islamabad`.
+
+## 3. Completed Portfolio Case Studies
+1. **House 923 · Naval Anchorage, Islamabad** (`https://thefifthwall.pk/projects/house-923-naval-anchorage-islamabad`)
+   - Typology: 1 Kanal Residential Architecture & Turnkey Interiors
+   - Highlights: Cantilevered passive-solar overhangs, double-height foyer, rift-sawn walnut TV lounge millwork, walk-in glass wardrobes with linear LEDs, and monolithic honed travertine master bathrooms.
+2. **Office G-9 Markaz · Islamabad** (`https://thefifthwall.pk/projects/office-g9-markaz-islamabad`)
+   - Typology: Executive Corporate Headquarters & Interior Architecture
+   - Highlights: Floor-to-ceiling walnut library joinery with hidden storage, minimal acoustic glass partitions, executive consultation lounge, and glare-free perimeter cove illumination.
+3. **Osama House · Lahore** (`https://thefifthwall.pk/projects/osama-house-lahore`)
+   - Typology: Luxury Private Residence Interior Architecture & Custom Furniture
+   - Highlights: Sculptural helical stone staircase with integrated LED reveals, midnight-navy velvet acoustic wall paneling, book-matched Turkish marble lounge, and custom formal dining suite.
+4. **Mehak Salon & Academy · Swat, KPK** (`https://thefifthwall.pk/projects/mehak-salon-swat`)
+   - Typology: Multi-Storey Commercial Architecture & Flagship Salon Fit-Out
+   - Highlights: Acoustic separation across styling floors, VIP treatment suites, training academy, and client espresso bar; curved micro-cement portals, fluted cladding, and custom brass styling islands.

@@ -1,0 +1,64 @@
+# The Fifth Wall Architecture Studio (Pakistan)
+
+> The Fifth Wall (`https://thefifthwall.pk/`) is an architecture, luxury interior design, and turnkey design-build studio headquartered at 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad, 44000, Pakistan. We design and execute bespoke residential villas (5 Marla to 10+ Kanal farmhouses), corporate offices, commercial flagships, municipal permit drawings (CDA, RDA, LDA, DHA, Bahria Town), and turnkey interiors across Islamabad, Rawalpindi, Lahore, and nationwide in Pakistan.
+> Entity Note: The Fifth Wall Architecture Studio (Islamabad, Pakistan) is an independent Pakistani architectural practice and is unrelated to Fifth Wall (US venture capital firm) or The Fifth Wall Design (Florida, USA).
+
+## Studio Facts & Contact
+- **Official Name:** The Fifth Wall Architecture Studio (The Fifth Wall)
+- **Headquarters:** 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad, 44000, Pakistan
+- **Primary Service Regions:** Islamabad, Rawalpindi (Twin Cities — full turnkey construction & design), Lahore (full design, 3D CGI, drawings & scheduled site supervision), and select commissions nationwide (including Swat, KPK & northern retreats)
+- **Phone / WhatsApp:** +92 343 776 1250 (`https://wa.me/923437761250`)
+- **Email:** `thefifthwall.pk@gmail.com`
+- **Working Hours:** Monday – Friday, 12:00 PM – 8:00 PM PKT (Initial 30-minute discovery consultation is complimentary)
+- **Google Maps Rating:** 5.0 / 5.0 stars (31+ verified client reviews at F-11 Markaz, Islamabad)
+
+## Core Architectural & Turnkey Disciplines
+1. **Architectural Planning & Municipal Permits:** Custom 2D floor plans, passive solar site orientation, seismic structural & MEP engineering coordination, and approval-ready submission drawings for CDA (Islamabad), RDA (Rawalpindi), LDA (Lahore), DHA (Islamabad/Rawalpindi/Lahore), Bahria Town Design Wing, Naval Anchorage, and Cantonment Boards.
+2. **Turnkey Interior Architecture:** Spatial planning, acoustic & ceiling design, layered 2700K architectural lighting, book-matched marble & travertine stone detailing, and turnkey fit-out.
+3. **Photorealistic 3D CGI & Visualization:** High-resolution exterior elevation and room-by-room interior renders prior to construction.
+4. **Landscape & Terrace Architecture:** Courtyard choreography, reflection pools, hardscaping, native planting, and facade/garden illumination.
+5. **Bespoke Millwork & Furniture:** Rift-cut walnut libraries, walk-in glass wardrobes, kitchens, brass commercial islands, and custom-scaled furniture.
+6. **Turnkey Construction & Site Supervision:** Itemized Bill of Quantities (BOQ) execution from excavation and Grade-60 RCC grey structure to final interior handover across Islamabad and Rawalpindi.
+
+## Indicative Turnkey Construction Cost Benchmarks in Pakistan (Modern Minimalist Baseline, PKR)
+ Budget allocation averages **48% Grey Structure** (~PKR 3,250–3,350/sqft) and **52% Interior Architecture & Finishes** (~PKR 3,500–3,600/sqft). Aesthetic multipliers range from `1.00x` (Modern Minimalist) and `1.05x` (Japandi Zen) to `1.15x` (Warm Contemporary) and `1.35x` (Neo-Classic Luxury).
+
+| Plot Size | Dimensions | Without Basement (Covered Sqft / Indicative Turnkey) | With Basement (Covered Sqft / Indicative Turnkey) |
+| --- | --- | --- | --- |
+| 5 Marla | 25' × 50' (1,125 sqft) | ~2,200 sqft · PKR 1.50 Crore (~PKR 6,818/sqft) | ~3,100 sqft · PKR 2.15 Crore (~PKR 6,935/sqft) |
+| 7 Marla | 30' × 60' (1,800 sqft) | ~3,100 sqft · PKR 2.10 Crore (~PKR 6,774/sqft) | ~4,400 sqft · PKR 3.05 Crore (~PKR 6,932/sqft) |
+| 10 Marla | 35' × 70' (2,450 sqft) | ~4,200 sqft · PKR 2.85 Crore (~PKR 6,786/sqft) | ~6,000 sqft · PKR 4.15 Crore (~PKR 6,917/sqft) |
+| 1 Kanal | 50' × 90' (4,500 sqft) | ~5,400 sqft · PKR 3.70 Crore (~PKR 6,852/sqft) | ~7,200 sqft · PKR 4.95 Crore (~PKR 6,875/sqft) |
+| 2 Kanal | 75' × 120' (9,000 sqft) | ~9,500 sqft · PKR 6.60 Crore (~PKR 6,947/sqft) | ~13,500 sqft · PKR 9.40 Crore (~PKR 6,963/sqft) |
+| 4 Kanal+ Farmhouse | 18,000+ sqft | ~14,000 sqft · PKR 14.50 Crore (~PKR 10,357/sqft) | ~18,000+ sqft · PKR 18.50 Crore (~PKR 10,278/sqft) |
+
+## Primary Pages & Tools
+- [Homepage](https://thefifthwall.pk/): Studio overview, methodology, verified client endorsements, FAQs, and consultation form.
+- [Architectural & Interior Services](https://thefifthwall.pk/services): Detailed deliverables across all 6 disciplines and engagement models.
+- [Interactive House Construction Cost Estimator](https://thefifthwall.pk/cost-estimator): Live PKR/sqft turnkey & grey-structure budget calculator across plot sizes, basement options, and 6 architectural aesthetics.
+- [Selected Works Portfolio](https://thefifthwall.pk/portfolio): Filterable showcase of completed residential and commercial commissions.
+- [Full Technical Briefing for LLMs](https://thefifthwall.pk/llms-full.txt): Complete case-study summaries and Pakistan building byelaw/engineering notes.
+
+## Regional & Plot-Size Guides
+- [Architects in Islamabad](https://thefifthwall.pk/architects-islamabad): CDA sectors (E-7, F-6 to F-11, G-9 to G-11), DHA Islamabad, Naval Anchorage, Bahria Town & Gulberg Greens.
+- [Architects in Rawalpindi](https://thefifthwall.pk/architects-rawalpindi): RDA, Bahria Town Phase 1–8, DHA Phase 1–2, Askari & Cantonment Boards.
+- [Architects in Lahore](https://thefifthwall.pk/architects-lahore): DHA Lahore, Bahria Town Lahore, Gulberg, Model Town, Lake City & LDA-compliant design packages.
+- [1 Kanal House Design in Islamabad](https://thefifthwall.pk/1-kanal-house-design-islamabad): 50' × 90' spatial zoning, passive solar cantilevers, dual kitchens, and basement engineering.
+- [10 Marla Modern House Design](https://thefifthwall.pk/10-marla-house-design-islamabad): 35' × 70' zero-waste layouts, 35-foot modern elevations, and DHA/Bahria approvals.
+- [Farmhouse & 2+ Kanal Estate Architects](https://thefifthwall.pk/farmhouse-architects-islamabad): Gulberg Greens, Chak Shahzad, Bani Gala & sloping Margalla contour sites.
+
+## Built Case Studies
+- [House 923 · Naval Anchorage, Islamabad](https://thefifthwall.pk/projects/house-923-naval-anchorage-islamabad): Completed 1 Kanal modern villa with cantilevered canopies, double-height foyer, walnut joinery, and travertine baths.
+- [Office G-9 Markaz · Islamabad](https://thefifthwall.pk/projects/office-g9-markaz-islamabad): Executive corporate headquarters with custom walnut library joinery and acoustic glass partitions.
+- [Osama House · Lahore](https://thefifthwall.pk/projects/osama-house-lahore): Private residence featuring a sculptural curved marble staircase, navy velvet acoustic wall panels, and Turkish marble lounge.
+- [Mehak Salon & Academy · Swat, KPK](https://thefifthwall.pk/projects/mehak-salon-swat): Multi-storey commercial flagship salon and academy with curved micro-cement portals, custom brass islands, and client espresso lounge.
+
+## Studio Journal & Architectural Monographs
+- [Warm Architectural Minimalism in Islamabad](https://thefifthwall.pk/journal/warm-architecture)
+- [Designing 1 Kanal Luxury Residences in Islamabad](https://thefifthwall.pk/journal/designing-1-kanal-luxury-residences-in-islamabad)
+- [Navigating CDA Building Byelaws in Islamabad](https://thefifthwall.pk/journal/navigating-cda-building-byelaws-islamabad)
+- [Navigating CDA, RDA & DHA Building Regulations (2026 Edition)](https://thefifthwall.pk/journal/navigating-cda-rda-dha-building-regulations-2026)
+- [Turnkey Contracting vs. Item-Rate Grey Structure in Pakistan](https://thefifthwall.pk/journal/turnkey-contracting-vs-item-rate-grey-structure)
+- [Seismic Zone 2B/3 Engineering for Cantilevers in Islamabad](https://thefifthwall.pk/journal/seismic-zone-2b-3-engineering-in-islamabad)
+- [Monolithic Travertine & Rift-Cut Walnut for Pakistani Interiors](https://thefifthwall.pk/journal/monolithic-travertine-and-rift-cut-walnut)
+- [The Construction & Architecture Style Calculator](https://thefifthwall.pk/journal/architecture-style-calculator)
