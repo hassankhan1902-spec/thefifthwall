@@ -65,6 +65,6 @@ The alternative is a unified, turnkey design-and-build model:
 
 Warm architectural minimalism is not just a passing visual trend; it represents a fundamental shift toward mindful, durable living designed around quality materials and natural light.
 
-At **The Fifth Wall**, an architecture and luxury interior studio based in F-10, Islamabad, we bring a singular, integrated vision to custom residential and commercial projects across the Islamabad Capital Territory, Rawalpindi, and Lahore. Guided by our core values of architectural integrity, bespoke craftsmanship, and turnkey precision, we design spaces that inspire and endure.
+At **The Fifth Wall**, an architecture and luxury interior studio based in F-11 Markaz, Islamabad, we bring a singular, integrated vision to custom residential and commercial projects across the Islamabad Capital Territory, Rawalpindi, and Lahore. Guided by our core values of architectural integrity, bespoke craftsmanship, and turnkey precision, we design spaces that inspire and endure.
 
 *Ready to start planning your custom home or renovation? [Book a discovery consultation with our studio today](https://calendly.com/jarryjarry1902/30min) or connect directly on WhatsApp.*
