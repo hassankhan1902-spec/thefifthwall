@@ -20,4 +20,4 @@ Islamabad is situated in proximity to major fault zones, placing the twin cities
 
 Clients often admire our floating concrete stairs and 10-foot second-storey bedroom projections. Achieving these daring structural gestures without awkward ground columns requires post-tensioned beam design, high-strength concrete mixes (3,000 to 4,000 PSI), and continuous rebar anchorage into central shear cores.
 
-Every Fifth Wall design undergoes rigorous finite element analysis (ETABS) modeling to verify wind load resistance, soil bearing capacity, and seismic ductility before a single shovel enters the earth.
+Every Fifth Wall design undergoes rigorous finite element analysis (ETABS) modeling to verify wind load resistance, soil bearing capacity, and seismic ductility before a single shovel enters the earth. See how this shapes our [1 Kanal houses](/1-kanal-house-design-islamabad), [hillside farmhouses](/farmhouse-architects-islamabad) and other work by our [architects in Islamabad](/architects-islamabad).

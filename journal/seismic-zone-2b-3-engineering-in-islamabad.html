@@ -123,7 +123,19 @@
     .article-body h2 { font-family: var(--serif); font-size: 1.85rem; font-weight: 500; color: var(--ch-dark); margin: 38px 0 14px; line-height: 1.25; }
     .article-body h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--ch-dark); margin: 28px 0 10px; }
     .article-body p { font-size: 1.02rem; color: #333330; margin-bottom: 18px; }
-    .article-body ul { margin: 0 0 22px 22px; }
+    .article-body ul, .article-body ol { margin: 0 0 22px 22px; }
+    .article-body a { color: var(--br); }
+    .table-wrap { overflow-x: auto; margin: 0 0 22px; border: 1px solid var(--border); background: var(--pure-wh); }
+    .article-body table { width: 100%; border-collapse: collapse; font-size: 0.94rem; line-height: 1.5; }
+    .article-body th, .article-body td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); min-width: 104px; }
+    .article-body thead th { background: #F4F2ED; font-weight: 500; }
+    .article-body tbody th { font-weight: 500; }
+    .article-body tbody tr:last-child > * { border-bottom: 0; }
+    .plan-links { margin-top: 44px; }
+    .plan-links h2 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; color: var(--ch-dark); margin-bottom: 12px; }
+    .plan-links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .plan-links a { display: inline-block; padding: 9px 16px; border: 1px solid var(--border); background: var(--pure-wh); font-size: 0.9rem; }
+    .plan-links a:hover { border-color: var(--br); color: var(--br); }
     .article-body li { font-size: 1.01rem; color: #333330; margin-bottom: 10px; }
     .article-body blockquote { border-left: 3px solid var(--br); padding: 14px 20px; margin: 26px 0; background: #F4F2ED; font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: var(--ch); }
     .article-cta-box { margin-top: 48px; padding: 32px; background: var(--pure-wh); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
@@ -209,9 +221,21 @@
 <p>Islamabad is situated in proximity to major fault zones, placing the twin cities within Seismic Zone 2B and Zone 3 under the Building Code of Pakistan. This geographical reality makes structural engineering an artistic partner to architectural expression.</p>
 <h2>Designing the Floating Cantilever</h2>
 <p>Clients often admire our floating concrete stairs and 10-foot second-storey bedroom projections. Achieving these daring structural gestures without awkward ground columns requires post-tensioned beam design, high-strength concrete mixes (3,000 to 4,000 PSI), and continuous rebar anchorage into central shear cores.</p>
-<p>Every Fifth Wall design undergoes rigorous finite element analysis (ETABS) modeling to verify wind load resistance, soil bearing capacity, and seismic ductility before a single shovel enters the earth.</p>
+<p>Every Fifth Wall design undergoes rigorous finite element analysis (ETABS) modeling to verify wind load resistance, soil bearing capacity, and seismic ductility before a single shovel enters the earth. See how this shapes our <a href="/1-kanal-house-design-islamabad" style="text-decoration:underline">1 Kanal houses</a>, <a href="/farmhouse-architects-islamabad" style="text-decoration:underline">hillside farmhouses</a> and other work by our <a href="/architects-islamabad" style="text-decoration:underline">architects in Islamabad</a>.</p>
 
       </div>
+
+      <nav class="plan-links" aria-label="House design and city guides">
+        <h2>House design and city guides</h2>
+        <ul>
+          <li><a href="/1-kanal-house-design-islamabad">1 Kanal house design</a></li>
+          <li><a href="/10-marla-house-design-islamabad">10 Marla house design</a></li>
+          <li><a href="/farmhouse-architects-islamabad">Farmhouse design</a></li>
+          <li><a href="/architects-islamabad">Architects in Islamabad</a></li>
+          <li><a href="/architects-rawalpindi">Architects in Rawalpindi</a></li>
+          <li><a href="/architects-lahore">Architects for Lahore</a></li>
+        </ul>
+      </nav>
 
       <section class="article-cta-box" aria-label="Architectural Consultation">
         <h2>Planning an Architectural Build in Islamabad or Across Pakistan?</h2>
@@ -258,6 +282,7 @@
           <a href="/cost-estimator">Cost Estimator</a>
           <a href="/blog">Studio Journal</a>
           <a href="/#contact">Contact</a>
+          <a href="/privacy">Privacy</a>
         </div>
       </div>
       <div class="footer-copy">
@@ -266,5 +291,6 @@
       </div>
     </div>
   </footer>
+  <script src="/js/analytics.js" defer></script>
 </body>
 </html>

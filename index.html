@@ -3102,7 +3102,7 @@
             <h3 style="font-size:1.75rem; color:var(--wh); margin-bottom:8px;">Request a Consultation</h3>
             <p style="font-size:0.86rem; color:var(--sg-light); margin-bottom:24px;">Fill in your project brief or click WhatsApp below for immediate response.</p>
 
-            <form id="consultForm" onsubmit="handleFormSubmit(event)">
+            <form data-clarity-mask="true" id="consultForm" onsubmit="handleFormSubmit(event)">
               <div class="form-group-row">
                 <div class="form-group">
                   <label for="clientName">Your Name *</label>
@@ -3232,7 +3232,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2025 The Fifth Wall Architecture Studio · Islamabad, Pakistan. All Rights Reserved.</div>
+        <div>&copy; 2025 The Fifth Wall Architecture Studio · Islamabad, Pakistan. All Rights Reserved. &bull; <a href="/privacy" style="color:inherit">Privacy</a></div>
         <div>Designed with architectural rigour and precision.</div>
       </div>
     </div>
@@ -3316,7 +3316,7 @@
           </p>
         </div>
 
-        <form id="addReviewForm" onsubmit="handleManualReviewSubmit(event)">
+        <form data-clarity-mask="true" id="addReviewForm" onsubmit="handleManualReviewSubmit(event)">
           <div class="modal-form-row">
             <div class="modal-form-group">
               <label for="revClientName">Client Name *</label>
@@ -3920,5 +3920,6 @@
       document.addEventListener('DOMContentLoaded', loadCustomReviews);
     }
   </script>
+  <script src="/js/analytics.js" defer></script>
 </body>
 </html>

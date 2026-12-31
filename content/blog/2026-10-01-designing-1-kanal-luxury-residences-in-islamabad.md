@@ -32,6 +32,8 @@ The cantilevered architectural overhangs that define our studio's aesthetic are 
 By creating a vertical stack effect through high-level clerestory windows, warm air naturally vents out of the upper levels in spring and autumn, pulling cooler ground-level air through landscaped courtyards and water features.
 
 ### Key Planning Checklist for 1 Kanal Villas:
-* **Mandatory Setbacks:** Verify CDA/DHA front (15′), rear (7′), and side (5′) clearance before fixing column grids.
+* **Mandatory Setbacks:** For a 50′ × 90′ plot, allow 15′ at the front and 5′ on each side under both CDA and DHA Islamabad-Rawalpindi rules, with 10′ at the rear under CDA and 5′ under DHA. See the [full setback tables](/journal/navigating-cda-rda-dha-building-regulations-2026) before fixing column grids.
 * **Basement Ventilation:** Always incorporate dual open-to-sky lightwells with sub-soil sump pumps.
 * **Thermal Breaks:** Specify double-glazed low-E aluminum fenestration (minimum 24mm DGU) to prevent thermal bridge condensation.
+
+For typical layouts and budgets, see our [1 Kanal house design page](/1-kanal-house-design-islamabad), or meet the [architects in Islamabad](/architects-islamabad) behind it.
