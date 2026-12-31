@@ -1,5 +1,7 @@
 {
   "cleanUrls": true,
+  "buildCommand": "node scripts/build-journal.mjs",
+  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/admin",
