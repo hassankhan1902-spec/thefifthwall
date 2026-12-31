@@ -27,11 +27,11 @@ By coordinating structural engineering and municipal permit assistance concurren
 
 ### Key Considerations for Your Islamabad Build:
 * **Covered Area & F.A.R. Compliance:** Knowing your exact allowable floor area ratio prevents costly layout revisions during the approval phase.
-* **Set-Back Regulations:** Proper spatial planning for front, rear, and side lawns ensures maximum light penetration and privacy while staying fully compliant.
+* **Set-Back Regulations:** Proper spatial planning for front, rear, and side lawns ensures maximum light penetration and privacy while staying fully compliant. See the [CDA and DHA setbacks for each plot size](/journal/navigating-cda-rda-dha-building-regulations-2026).
 * **Structural & Engineering Submissions:** Detailed engineering calculations required by local authorities guarantee structural integrity against regional seismic considerations.
 
 ## Streamlining Your Journey From Concept to Completion
 
-Building your dream home or commercial space should be an inspiring milestone, not a bureaucratic hurdle. By managing everything from initial drafting tables to final municipal sign-offs under one roof, we provide the turnkey assurance your project deserves.
+Building your dream home or commercial space should be an inspiring milestone, not a bureaucratic hurdle. By managing everything from initial drafting tables to final municipal sign-offs under one roof, we provide the turnkey assurance your project deserves. Read more about our [architects in Islamabad](/architects-islamabad), our work in [Rawalpindi](/architects-rawalpindi), and [farmhouse design](/farmhouse-architects-islamabad).
 
 *Ready to bring architectural clarity to your next property development in Islamabad, Lahore, or Rawalpindi? [Book a consultation with our studio today](https://calendly.com/jarryjarry1902/30min).*

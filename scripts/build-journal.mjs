@@ -42,6 +42,9 @@ function inlineMd(s) {
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
+const isTableDivider = (l) => /^\|(\s*:?-+:?\s*\|)+$/.test(l || '');
+const tableCells = (l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
 function mdToHtml(md) {
   const out = [];
   let list = null;
@@ -51,9 +54,23 @@ function mdToHtml(md) {
     if (tag) out.push(`<${tag}>`);
     list = tag;
   };
-  for (const raw of md.split(/\r?\n/)) {
-    const line = raw.trim();
+  const lines = md.split(/\r?\n/).map((l) => l.trim());
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     let m;
+    // Table: a "| a | b |" row followed by a "| --- | --- |" row.
+    if (line.startsWith('|') && isTableDivider(lines[i + 1])) {
+      setList(null);
+      const head = tableCells(line);
+      const rows = [];
+      for (i += 2; i < lines.length && lines[i].startsWith('|'); i++) rows.push(tableCells(lines[i]));
+      i--;
+      out.push('<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>',
+        `<thead><tr>${head.map((c) => `<th scope="col">${inlineMd(c)}</th>`).join('')}</tr></thead>`,
+        `<tbody>${rows.map((r) => `<tr>${r.map((c, n) => (n ? `<td>${inlineMd(c)}</td>` : `<th scope="row">${inlineMd(c)}</th>`)).join('')}</tr>`).join('\n')}</tbody>`,
+        '</table></div>');
+      continue;
+    }
     if (!line) continue;
     if ((m = line.match(/^[*-] (.*)$/))) { setList('ul'); out.push(`<li>${inlineMd(m[1])}</li>`); continue; }
     if ((m = line.match(/^\d+\. (.*)$/))) { setList('ol'); out.push(`<li>${inlineMd(m[1])}</li>`); continue; }
@@ -126,6 +143,9 @@ function loadArticle(fileName) {
   const date = (String(meta.date || '').match(/^\d{4}-\d{2}-\d{2}/) || fileName.match(/^\d{4}-\d{2}-\d{2}/) || [])[0];
   if (!date) throw new Error('it has no valid publish date');
 
+  const updatedDay = (String(meta.updated || '').match(/^\d{4}-\d{2}-\d{2}/) || [])[0];
+  const updated = updatedDay && updatedDay > date ? updatedDay : date;
+
   const words = meta.body.split(/\s+/).filter(Boolean).length;
   const paragraphs = meta.body.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith('#'));
   const excerpt = meta.excerpt || clip(paragraphs.slice(0, 2).join(' ').replace(/[*`]/g, ''));
@@ -135,6 +155,8 @@ function loadArticle(fileName) {
     url: `${SITE}/journal/${encodeURI(slug)}`,
     relUrl: `/journal/${encodeURI(slug)}`,
     title: meta.title,
+    updated,
+    humanUpdated: humanDate(updated),
     humanDate: humanDate(date),
     author: meta.author || 'The Fifth Wall Studio',
     category: meta.category || 'Architecture & Planning',
@@ -149,7 +171,9 @@ function loadArticle(fileName) {
 }
 
 function renderPage(art, articles) {
-  const relatedCards = articles.filter((a) => a.slug !== art.slug).slice(0, 3).map((a) => `          <a href="${a.relUrl}" class="related-card">
+  // The next three articles in the list, wrapping round, so every article is linked from others.
+  const at = articles.indexOf(art);
+  const relatedCards = [...articles.slice(at + 1), ...articles.slice(0, at)].slice(0, 3).map((a) => `          <a href="${a.relUrl}" class="related-card">
             <span class="related-cat">${esc(a.category)}</span>
             <h3>${esc(a.title)}</h3>
             <span class="related-meta">${esc(a.humanDate)} &bull; ${esc(a.readTime)}</span>
@@ -225,7 +249,7 @@ function renderPage(art, articles) {
     "description": "${jsonStr(art.seoDesc)}",
     "image": "${art.ogImage}",
     "datePublished": "${art.date}",
-    "dateModified": "${art.date}",
+    "dateModified": "${art.updated}",
     "articleSection": "${jsonStr(art.category)}",
     "inLanguage": "en-PK",
     "author": {
@@ -286,7 +310,19 @@ function renderPage(art, articles) {
     .article-body h2 { font-family: var(--serif); font-size: 1.85rem; font-weight: 500; color: var(--ch-dark); margin: 38px 0 14px; line-height: 1.25; }
     .article-body h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--ch-dark); margin: 28px 0 10px; }
     .article-body p { font-size: 1.02rem; color: #333330; margin-bottom: 18px; }
-    .article-body ul { margin: 0 0 22px 22px; }
+    .article-body ul, .article-body ol { margin: 0 0 22px 22px; }
+    .article-body a { color: var(--br); }
+    .table-wrap { overflow-x: auto; margin: 0 0 22px; border: 1px solid var(--border); background: var(--pure-wh); }
+    .article-body table { width: 100%; border-collapse: collapse; font-size: 0.94rem; line-height: 1.5; }
+    .article-body th, .article-body td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); min-width: 104px; }
+    .article-body thead th { background: #F4F2ED; font-weight: 500; }
+    .article-body tbody th { font-weight: 500; }
+    .article-body tbody tr:last-child > * { border-bottom: 0; }
+    .plan-links { margin-top: 44px; }
+    .plan-links h2 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; color: var(--ch-dark); margin-bottom: 12px; }
+    .plan-links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .plan-links a { display: inline-block; padding: 9px 16px; border: 1px solid var(--border); background: var(--pure-wh); font-size: 0.9rem; }
+    .plan-links a:hover { border-color: var(--br); color: var(--br); }
     .article-body li { font-size: 1.01rem; color: #333330; margin-bottom: 10px; }
     .article-body blockquote { border-left: 3px solid var(--br); padding: 14px 20px; margin: 26px 0; background: #F4F2ED; font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: var(--ch); }
     .article-cta-box { margin-top: 48px; padding: 32px; background: var(--pure-wh); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
@@ -356,7 +392,9 @@ function renderPage(art, articles) {
       <div class="article-meta">
         <span class="cat-pill">${esc(art.category)}</span>
         <span>&bull;</span>
-        <time datetime="${art.date}">${esc(art.humanDate)}</time>
+        <time datetime="${art.date}">${esc(art.humanDate)}</time>${art.updated > art.date ? `
+        <span>&bull;</span>
+        <span>Updated <time datetime="${art.updated}">${esc(art.humanUpdated)}</time></span>` : ''}
         <span>&bull;</span>
         <span>${esc(art.readTime)}</span>
         <span>&bull;</span>
@@ -371,6 +409,18 @@ ${coverBlock}
       <div class="article-body">
 ${art.bodyHtml}
       </div>
+
+      <nav class="plan-links" aria-label="House design and city guides">
+        <h2>House design and city guides</h2>
+        <ul>
+          <li><a href="/1-kanal-house-design-islamabad">1 Kanal house design</a></li>
+          <li><a href="/10-marla-house-design-islamabad">10 Marla house design</a></li>
+          <li><a href="/farmhouse-architects-islamabad">Farmhouse design</a></li>
+          <li><a href="/architects-islamabad">Architects in Islamabad</a></li>
+          <li><a href="/architects-rawalpindi">Architects in Rawalpindi</a></li>
+          <li><a href="/architects-lahore">Architects for Lahore</a></li>
+        </ul>
+      </nav>
 
       <section class="article-cta-box" aria-label="Architectural Consultation">
         <h2>Planning an Architectural Build in Islamabad or Across Pakistan?</h2>
@@ -403,6 +453,7 @@ ${relatedCards}
           <a href="/cost-estimator">Cost Estimator</a>
           <a href="/blog">Studio Journal</a>
           <a href="/#contact">Contact</a>
+          <a href="/privacy">Privacy</a>
         </div>
       </div>
       <div class="footer-copy">
@@ -411,6 +462,7 @@ ${relatedCards}
       </div>
     </div>
   </footer>
+  <script src="/js/analytics.js" defer></script>
 </body>
 </html>`;
 }
@@ -451,7 +503,7 @@ const otherEntries = readFileSync(sitemapFile, 'utf8')
   .replace(/\s*<\/urlset>\s*$/, '');
 const journalEntries = articles.map((a) => `  <url>
     <loc>${esc(a.url)}</loc>
-    <lastmod>${a.date}</lastmod>
+    <lastmod>${a.updated}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`).join('\n');

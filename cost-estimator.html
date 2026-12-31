@@ -2384,7 +2384,7 @@
 
       <div class="footer-bottom">
         <div>
-          &copy; <span id="year">2026</span> The Fifth Wall. All rights reserved. Registered architectural practice.
+          &copy; <span id="year">2026</span> The Fifth Wall. All rights reserved. Registered architectural practice. &bull; <a href="/privacy" style="color:inherit">Privacy</a>
         </div>
         <div class="footer-social-icons">
           <a href="https://www.behance.net/thefifthwallarch" target="_blank" rel="noopener noreferrer" aria-label="Behance Portfolio">Behance</a>
@@ -2631,24 +2631,32 @@
 
       // Build structured WhatsApp & clipboard summary including Grey/Interior split & optional society
       const societyVal = (document.getElementById('est-society-input')?.value || '').trim();
-      const locLine = societyVal ? \n• Location / Society:  : '';
-      window.__latestEstimateSummary =
-        The Fifth Wall — Turnkey Cost Estimate\n +
-        • Plot Size:  ( ·  sqft)\n +
-        • Covered Area: ~ sqft ()\n +
-        • Aesthetic Tier: \n +
-        • Indicative Total:  (~₨  / sqft)\n +
-          — Grey Structure (48%):  (~₨ /sqft)\n +
-          — Interior & Finishes (52%):  (~₨ /sqft)\n +
-        Studio: 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad · +92 343 776 1250 · https://thefifthwall.pk/cost-estimator;
+      const total = formatPKR(target);
+      const greyTotal = formatPKR(Math.round(target * CONST_SHARE));
+      const intTotal = formatPKR(Math.round(target * INT_SHARE));
+      const num = n => n.toLocaleString('en-PK');
+      window.__latestEstimateSummary = [
+        'The Fifth Wall — Turnkey Cost Estimate',
+        `• Plot Size: ${activePlot.label} (${pureDims} · ${num(activePlot.plotSqft)} sqft)`,
+        `• Covered Area: ~${num(cfg.coveredSqft)} sqft (${basementLabel})`,
+        `• Aesthetic Tier: ${activeVibe.name}`,
+        ...(societyVal ? [`• Location / Society: ${societyVal}`] : []),
+        `• Indicative Total: ${total} (~₨ ${num(ratePerSqft)} / sqft)`,
+        `  — Grey Structure (48%): ${greyTotal} (~₨ ${num(constRate)}/sqft)`,
+        `  — Interior & Finishes (52%): ${intTotal} (~₨ ${num(intRate)}/sqft)`,
+        'Studio: 2nd Floor, Olympus Mall, F-11 Markaz, Islamabad · +92 343 776 1250 · https://thefifthwall.pk/cost-estimator'
+      ].join('\n');
 
-      const waText =
-        Hi The Fifth Wall! I calculated an indicative estimate on your website:\n +
-        • Plot:  ()\n +
-        • Covered Area: ~ sqft ()\n +
-        • Style: \n +
-        • Estimated Budget:  (~₨ /sqft | Grey: , Finishes: )\n\n +
-        Can we schedule a discovery consultation?;
+      const waText = [
+        'Hi The Fifth Wall! I calculated an indicative estimate on your website:',
+        `• Plot: ${activePlot.label} (${pureDims})`,
+        `• Covered Area: ~${num(cfg.coveredSqft)} sqft (${basementLabel})`,
+        `• Style: ${activeVibe.name}`,
+        ...(societyVal ? [`• Location / Society: ${societyVal}`] : []),
+        `• Estimated Budget: ${total} (~₨ ${num(ratePerSqft)}/sqft | Grey: ${greyTotal}, Finishes: ${intTotal})`,
+        '',
+        'Can we schedule a discovery consultation?'
+      ].join('\n');
       const msg = encodeURIComponent(waText);
       const ctaWa = document.getElementById('cta-wa');
       if (ctaWa) ctaWa.href = 'https://wa.me/923437761250?text=' + msg;
@@ -2859,5 +2867,6 @@
       }
     }
   </script>
+  <script src="/js/analytics.js" defer></script>
 </body>
 </html>

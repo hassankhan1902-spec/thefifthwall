@@ -24,4 +24,4 @@ Pakistan possesses some of the world's most remarkable natural stone quarries. H
 
 ## Acoustic Warmth with Custom Millwork
 
-Polished marble floors reflect sound harshness. To create serene, museum-quality acoustic warmth, our interior studio balances stone floors with slatted acoustic walnut paneling, fluted timber dividers, and textured mineral limewash plaster.
+Polished marble floors reflect sound harshness. To create serene, museum-quality acoustic warmth, our interior studio balances stone floors with slatted acoustic walnut paneling, fluted timber dividers, and textured mineral limewash plaster. You can see stone and timber used together in [House 923 in Naval Anchorage](/projects/house-923-naval-anchorage-islamabad) and [Osama House in Lahore](/projects/osama-house-lahore), or read about our [interior architecture services](/services).

@@ -39,7 +39,7 @@ Strategic space planning optimizes floor plans for natural flow, ventilation, an
 
 * **Framing Natural Light:** Orienting family lounges and courtyards toward the morning sun while shielding west-facing walls cuts down cooling loads and fills the home with soft, diffused daylight.
 * **Seamless Indoor-Outdoor Connection:** Integrating internal courtyards, floor-to-ceiling glass sliders, and private patio views connects your living space to native landscaping, reflecting Islamabad’s green garden-city character.
-* **Eliminating Living Friction:** Whether laying out a 1-Kanal residence in DHA or a boutique commercial office in Blue Area, space planning ensures every single square foot serves an intentional, functional purpose.
+* **Eliminating Living Friction:** Whether laying out a [1 Kanal residence](/1-kanal-house-design-islamabad) in DHA or a boutique commercial office in Blue Area, space planning ensures every single square foot serves an intentional, functional purpose.
 
 ## 3. Layered Ambient Lighting for Long Evenings
 
@@ -65,6 +65,6 @@ The alternative is a unified, turnkey design-and-build model:
 
 Warm architectural minimalism is not just a passing visual trend; it represents a fundamental shift toward mindful, durable living designed around quality materials and natural light.
 
-At **The Fifth Wall**, an architecture and luxury interior studio based in F-11 Markaz, Islamabad, we bring a singular, integrated vision to custom residential and commercial projects across the Islamabad Capital Territory, Rawalpindi, and Lahore. Guided by our core values of architectural integrity, bespoke craftsmanship, and turnkey precision, we design spaces that inspire and endure.
+At **The Fifth Wall**, an architecture and luxury interior studio based in F-11 Markaz, Islamabad, we bring a singular, integrated vision to custom residential and commercial projects across the [Islamabad Capital Territory](/architects-islamabad), [Rawalpindi](/architects-rawalpindi), and [Lahore](/architects-lahore). Guided by our core values of architectural integrity, bespoke craftsmanship, and turnkey precision, we design spaces that inspire and endure.
 
 *Ready to start planning your custom home or renovation? [Book a discovery consultation with our studio today](https://calendly.com/jarryjarry1902/30min) or connect directly on WhatsApp.*
