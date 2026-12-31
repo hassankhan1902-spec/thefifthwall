@@ -13,8 +13,7 @@ Official static website for **The Fifth Wall**, an architecture and luxury inter
 ├── favicon.ico                # Root site favicon
 ├── vercel.json                # Vercel deployment & /admin SPA rewrite config
 ├── netlify.toml               # Netlify publish & /admin SPA redirect config
-├── admin/                     # Decap CMS dashboard (config.yml, index.html, README.md)
-├── api/                       # Vercel serverless functions for GitHub OAuth / PKCE
+├── admin/                     # Journal editor, Sveltia CMS (config.yml, index.html, README.md)
 ├── content/
 │   └── blog/                  # Markdown articles + index.json manifest for blog.html
 ├── images/
@@ -27,7 +26,7 @@ Official static website for **The Fifth Wall**, an architecture and luxury inter
 │   │   └── osama-house/
 │   ├── vibes/                 # Cost estimator architectural style moodboards
 │   ├── blog/                  # Blog article cover images
-│   └── uploads/               # Media uploaded through Decap CMS
+│   └── uploads/               # Media uploaded through /admin
 ├── resources/                 # Brand reference assets (brand kit, source logo)
 └── archive/                   # Safely archived backups, legacy HTML, and unused images
     ├── backups/
@@ -43,4 +42,4 @@ Because the blog fetches Markdown files from `content/blog/`, serve the root dir
 npx serve .
 ```
 
-To test **Decap CMS** locally, see [admin/README.md](admin/README.md).
+For the journal editor, see [admin/README.md](admin/README.md).

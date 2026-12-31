@@ -2,8 +2,7 @@ backend:
   name: github
   repo: hassankhan1902-spec/thefifthwall
   branch: main
-  client_id: Ov23liAe14yMQXRZJ3nk
-  auth_type: pkce
+  auth_methods: [token]
 
 # Media / Asset upload paths
 media_folder: "images/uploads"

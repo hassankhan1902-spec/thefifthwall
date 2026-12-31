@@ -1,49 +1,27 @@
-# Decap CMS &mdash; The Fifth Wall Studio (Vercel Edition)
+# Studio Journal editor (`/admin`)
 
-This directory configures **Decap CMS** using a standard **GitHub OAuth backend** designed for static sites deployed on **Vercel**.
+`https://thefifthwall.pk/admin` runs [Sveltia CMS](https://sveltiacms.app/en/docs), which saves articles straight to `content/blog/` on the `main` branch.
 
----
+## Signing in
 
-## 📁 Architecture Overview
+Sign in with a GitHub access token. GitHub does not support one-click sign-in from a static page without a separate login server, so this site does not have one.
 
-```text
-├── admin/
-│   ├── config.yml      # CMS schema, collections, fields, and GitHub OAuth config
-│   ├── index.html      # Decap CMS web application entry point (pure Decap script)
-│   └── README.md       # Setup and authentication documentation
-├── api/
-│   ├── auth.js         # Native Vercel Serverless Function to initiate GitHub OAuth
-│   └── callback.js     # Native Vercel Serverless Function to exchange token with GitHub
-├── content/
-│   └── blog/           # Markdown (.md) articles committed by Decap CMS
-├── images/
-│   └── uploads/        # Uploaded cover images and article media
-└── vercel.json         # SPA rewrites for /admin/* on Vercel
+1. On GitHub, open **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Under **Repository access**, choose **Only select repositories** and pick `thefifthwall`.
+3. Under **Permissions**, set **Contents** and **Pull requests** to **Read and write**.
+4. Copy the token, open `/admin`, choose **Sign In Using Access Token** and paste it.
+
+The token stays in that browser. Treat it like a password: never commit it or send it to anyone.
+
+## What happens when you publish
+
+Publishing saves a Markdown file to `main`, and Vercel redeploys the site. During that deploy, `scripts/build-journal.mjs` creates the article's page at `/journal/<slug>`, adds it to `sitemap.xml` and links it from `/blog`. Nothing has to be run by hand.
+
+An article with no title or date, or with the same web address as another article, is skipped. The reason appears in the Vercel build log.
+
+## Previewing locally
+
+```bash
+node scripts/build-journal.mjs
+npx serve .
 ```
-
----
-
-## 🔑 GitHub OAuth Setup (PKCE Flow)
-
-The CMS uses GitHub's native **PKCE (Proof Key for Code Exchange)** authentication flow. This bypasses external third-party OAuth proxies completely, communicating directly between your browser and GitHub.
-
-### GitHub OAuth App Settings:
-1. In your GitHub account, go to **Settings** &rarr; **Developer Settings** &rarr; **OAuth Apps** &rarr; open your OAuth app (`Ov23liAe14yMQXRZJ3nk`).
-2. Verify the following fields:
-   - **Homepage URL**: `https://www.thefifthwallarchitecture.com`
-   - **Authorization callback URL**:
-     Set this directly to your admin dashboard URL:
-     ```
-     https://www.thefifthwallarchitecture.com/admin/
-     ```
-3. Save changes.
-
----
-
-## 💻 Local Offline Testing
-To test Decap CMS locally without committing directly to GitHub:
-1. Run Decap Proxy Server:
-   ```bash
-   npx decap-server
-   ```
-2. Open `http://localhost:3000/admin/`. Because `local_backend: true` is configured in `config.yml`, Decap will connect to your local file system directly.

@@ -1,217 +1,193 @@
-﻿# Generates standalone, SEO-indexable HTML pages under /journal/<slug>.html
-# from every Markdown monograph listed in content/blog/index.json, and updates sitemap.xml.
+// Builds the public journal pages from the Markdown articles in content/blog.
+//
+// Vercel runs this on every deploy (see "buildCommand" in vercel.json), so an
+// article published from /admin gets its own /journal/<slug> page, a sitemap
+// entry and a link on /blog without anyone running a script by hand.
+//
+// Local use: node scripts/build-journal.mjs   (Node 18+, no dependencies)
 
-$ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $PSScriptRoot
-$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-$blogDir = Join-Path $root "content\blog"
-$outDir = Join-Path $root "journal"
-New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-function Escape-Html([string]$s) {
-  if ([string]::IsNullOrEmpty($s)) { return "" }
-  return $s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace('"', "&quot;").Replace("'", "&#39;")
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const blogDir = join(root, 'content', 'blog');
+const outDir = join(root, 'journal');
+const SITE = 'https://thefifthwall.pk';
+
+const esc = (s) => String(s ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// For text placed inside quotes in a JSON-LD <script> block.
+const jsonStr = (s) => JSON.stringify(String(s ?? '').replace(/\s*\r?\n\s*/g, ' ')).slice(1, -1)
+  .replace(/</g, '\\u003c');
+
+const encodeMsg = (s) => encodeURIComponent(s)
+  .replace(/[!'*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+
+// Only link to web pages, mail, phone numbers and paths on this site.
+function safeUrl(url) {
+  if (/^(https?:|mailto:|tel:|\/|#)/i.test(url)) return url;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return '#';
+  return '/' + url.replace(/^(\.\.?\/)+/, '');
 }
 
-function Escape-Json([string]$s) {
-  if ([string]::IsNullOrEmpty($s)) { return "" }
-  return ($s -replace '\\', '\\' -replace '"', '\"' -replace "`r", '' -replace "`n", ' ')
+function inlineMd(s) {
+  return esc(s)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g, (_, alt, url) => `<img src="${safeUrl(url)}" alt="${alt}" loading="lazy" style="max-width:100%;height:auto">`)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g, (_, text, url) => `<a href="${safeUrl(url)}" style="text-decoration:underline">${text}</a>`)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
-function Format-InlineMd([string]$s) {
-  $res = Escape-Html $s
-  $res = [regex]::Replace($res, '\*\*(.+?)\*\*', '<strong>$1</strong>')
-  $res = [regex]::Replace($res, '\*(.+?)\*', '<em>$1</em>')
-  $res = [regex]::Replace($res, '`([^`]+)`', '<code>$1</code>')
-  return $res
-}
-
-function Convert-MdToHtml([string]$md) {
-  $lines = $md -split "`r?`n"
-  $sb = New-Object System.Text.StringBuilder
-  $inList = $false
-  foreach ($raw in $lines) {
-    $line = $raw.Trim()
-    if ($line.StartsWith("### ")) {
-      if ($inList) { [void]$sb.AppendLine("</ul>"); $inList = $false }
-      [void]$sb.AppendLine("<h3>$(Format-InlineMd ($line.Substring(4)))</h3>")
-    } elseif ($line.StartsWith("## ")) {
-      if ($inList) { [void]$sb.AppendLine("</ul>"); $inList = $false }
-      [void]$sb.AppendLine("<h2>$(Format-InlineMd ($line.Substring(3)))</h2>")
-    } elseif ($line.StartsWith("# ")) {
-      if ($inList) { [void]$sb.AppendLine("</ul>"); $inList = $false }
-      [void]$sb.AppendLine("<h2>$(Format-InlineMd ($line.Substring(2)))</h2>")
-    } elseif ($line.StartsWith("> ")) {
-      if ($inList) { [void]$sb.AppendLine("</ul>"); $inList = $false }
-      [void]$sb.AppendLine("<blockquote>$(Format-InlineMd ($line.Substring(2)))</blockquote>")
-    } elseif ($line.StartsWith("* ") -or $line.StartsWith("- ")) {
-      if (-not $inList) { [void]$sb.AppendLine("<ul>"); $inList = $true }
-      [void]$sb.AppendLine("<li>$(Format-InlineMd ($line.Substring(2)))</li>")
-    } elseif ($line.Length -gt 0) {
-      if ($inList) { [void]$sb.AppendLine("</ul>"); $inList = $false }
-      [void]$sb.AppendLine("<p>$(Format-InlineMd $line)</p>")
+function mdToHtml(md) {
+  const out = [];
+  let list = null;
+  const setList = (tag) => {
+    if (list === tag) return;
+    if (list) out.push(`</${list}>`);
+    if (tag) out.push(`<${tag}>`);
+    list = tag;
+  };
+  for (const raw of md.split(/\r?\n/)) {
+    const line = raw.trim();
+    let m;
+    if (!line) continue;
+    if ((m = line.match(/^[*-] (.*)$/))) { setList('ul'); out.push(`<li>${inlineMd(m[1])}</li>`); continue; }
+    if ((m = line.match(/^\d+\. (.*)$/))) { setList('ol'); out.push(`<li>${inlineMd(m[1])}</li>`); continue; }
+    setList(null);
+    if ((m = line.match(/^(#{1,6}) (.*)$/))) {
+      const tag = m[1].length <= 2 ? 'h2' : 'h3';
+      out.push(`<${tag}>${inlineMd(m[2])}</${tag}>`);
+    } else if (line.startsWith('> ')) {
+      out.push(`<blockquote>${inlineMd(line.slice(2))}</blockquote>`);
+    } else {
+      out.push(`<p>${inlineMd(line)}</p>`);
     }
   }
-  if ($inList) { [void]$sb.AppendLine("</ul>") }
-  return $sb.ToString()
+  setList(null);
+  return out.join('\n') + '\n';
 }
 
-function Parse-Frontmatter([string]$raw) {
-  $meta = @{
-    title = ""
-    date = "2026-10-01"
-    author = "The Fifth Wall Studio"
-    category = "Architecture & Planning"
-    excerpt = ""
-    cover_image = ""
-    cover_alt = ""
-    read_time = ""
-    meta_title = ""
-    meta_description = ""
-    keywords = @()
+function scalar(v) {
+  v = v.trim();
+  if (v.startsWith('"') && v.endsWith('"') && v.length > 1) {
+    try { return JSON.parse(v); } catch { return v.slice(1, -1); }
   }
-  $body = $raw
-  $m = [regex]::Match($raw, '(?s)^---\r?\n(.*?)\r?\n---\r?\n(.*)$')
-  if ($m.Success) {
-    $yaml = $m.Groups[1].Value
-    $body = $m.Groups[2].Value.Trim()
-    $inKeywords = $false
-    foreach ($line in ($yaml -split "`r?`n")) {
-      if ($line -match '^\s*keywords\s*:\s*$') {
-        $inKeywords = $true
-        continue
-      }
-      if ($inKeywords) {
-        if ($line -match '^\s*-\s*(.+)$') {
-          $kw = $matches[1].Trim().Trim('"').Trim("'")
-          $meta.keywords += $kw
-          continue
-        } elseif ($line -match '^\S') {
-          $inKeywords = $false
-        }
-      }
-      if ($line -match '^\s*([a-zA-Z0-9_]+)\s*:\s*(.+)$') {
-        $k = $matches[1].Trim()
-        $v = $matches[2].Trim().Trim('"').Trim("'")
-        if ($meta.ContainsKey($k)) {
-          $meta[$k] = $v
-        }
-      }
+  if (v.startsWith("'") && v.endsWith("'") && v.length > 1) return v.slice(1, -1).replace(/''/g, "'");
+  return v;
+}
+
+// Reads the small part of YAML that the CMS writes: "key: value", nested "seo:"
+// fields, "- item" lists and multi-line text blocks (| and >).
+function parseArticle(raw) {
+  const meta = { keywords: [] };
+  const m = raw.replace(/^\uFEFF/, '').match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
+  if (!m) return { ...meta, body: raw };
+  const lines = m[1].split(/\r?\n/);
+  let listKey = null;
+  for (let i = 0; i < lines.length; i++) {
+    const item = lines[i].match(/^\s*-\s+(.+)$/);
+    if (item) {
+      if (listKey === 'keywords') meta.keywords.push(scalar(item[1]));
+      continue;
+    }
+    const kv = lines[i].match(/^(\s*)([A-Za-z0-9_]+)\s*:(?:\s+(.*))?$/);
+    if (!kv) continue;
+    const [, indent, key, value = ''] = kv;
+    listKey = value.trim() ? null : key;
+    if (/^[|>][+-]?$/.test(value.trim())) {
+      const block = [];
+      while (i + 1 < lines.length && (!lines[i + 1].trim() || lines[i + 1].match(/^\s*/)[0].length > indent.length)) block.push(lines[++i].trim());
+      meta[key] = block.join(' ').trim();
+    } else if (value.trim() && key !== 'keywords') {
+      meta[key] = scalar(value);
     }
   }
-  $meta.body = $body
-  return $meta
+  return { ...meta, body: (m[2] || '').trim() };
 }
 
-function Format-HumanDate([string]$d) {
-  try {
-    $dt = [datetime]::ParseExact($d.Substring(0,10), "yyyy-MM-dd", $null)
-    return $dt.ToString("MMMM d, yyyy")
-  } catch {
-    return $d
-  }
+function humanDate(d) {
+  const dt = new Date(`${d}T00:00:00Z`);
+  return isNaN(dt) ? d : dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-$indexFiles = Get-Content (Join-Path $blogDir "index.json") -Raw | ConvertFrom-Json
-$articles = @()
+const clip = (s) => (s.length > 160 ? s.slice(0, 157).trimEnd() + '...' : s);
+const sitePath = (p) => (!p || /^(https?:)?\//.test(p) ? p || '' : `/${p}`);
+const absolute = (p) => (p.startsWith('/') ? SITE + p : p);
 
-foreach ($fileName in $indexFiles) {
-  $fullPath = Join-Path $blogDir $fileName
-  if (-not (Test-Path $fullPath)) { continue }
-  $raw = [System.IO.File]::ReadAllText($fullPath, $utf8NoBom)
-  $meta = Parse-Frontmatter $raw
-  $slug = ($fileName -replace '\.md$', '') -replace '^\d{4}-\d{2}-\d{2}-', ''
+function loadArticle(fileName) {
+  const meta = parseArticle(readFileSync(join(blogDir, fileName), 'utf8'));
+  if (!meta.title) throw new Error('it has no title');
+  const slug = fileName.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+  if (!/^[\p{L}\p{N}_-]+$/u.test(slug)) throw new Error('its file name has spaces or symbols');
+  const date = (String(meta.date || '').match(/^\d{4}-\d{2}-\d{2}/) || fileName.match(/^\d{4}-\d{2}-\d{2}/) || [])[0];
+  if (!date) throw new Error('it has no valid publish date');
 
-  $wordCount = ($meta.body -split '\s+' | Where-Object { $_ }).Count
-  $readTime = if ($meta.read_time) { $meta.read_time } else { "$([math]::Max(1, [math]::Ceiling($wordCount / 180))) min read" }
-
-  $plainExcerpt = $meta.excerpt
-  if (-not $plainExcerpt) {
-    $firstPara = ($meta.body -split "`r?`n" | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith("#") } | Select-Object -First 2) -join " "
-    $plainExcerpt = ($firstPara -replace '\*\*|\*|`', '')
-    if ($plainExcerpt.Length -gt 160) { $plainExcerpt = $plainExcerpt.Substring(0, 157).TrimEnd() + "..." }
-  }
-
-  $seoTitle = if ($meta.meta_title) { $meta.meta_title } else { "$($meta.title) | The Fifth Wall" }
-  $seoDesc = if ($meta.meta_description) { $meta.meta_description } else { $plainExcerpt }
-  if ($seoDesc.Length -gt 160) { $seoDesc = $seoDesc.Substring(0, 157).TrimEnd() + "..." }
-
-  $coverPath = $meta.cover_image
-  if ($coverPath -and -not $coverPath.StartsWith("/")) { $coverPath = "/$coverPath" }
-  $ogImage = if ($coverPath) { "https://thefifthwall.pk$coverPath" } else { "https://thefifthwall.pk/images/projects/house-923/house-923-exterior.jpg" }
-
-  $articles += [PSCustomObject]@{
-    fileName = $fileName
-    slug = $slug
-    url = "https://thefifthwall.pk/journal/$slug"
-    relUrl = "/journal/$slug"
-    title = $meta.title
-    date = $meta.date
-    humanDate = Format-HumanDate $meta.date
-    author = $meta.author
-    category = $meta.category
-    excerpt = $plainExcerpt
-    coverPath = $coverPath
-    coverAlt = if ($meta.cover_alt) { $meta.cover_alt } else { $meta.title }
-    ogImage = $ogImage
-    readTime = $readTime
-    seoTitle = $seoTitle
-    seoDesc = $seoDesc
-    keywords = if ($meta.keywords.Count -gt 0) { $meta.keywords -join ", " } else { "Islamabad architecture, Pakistan luxury homes, The Fifth Wall" }
-    bodyHtml = Convert-MdToHtml $meta.body
-  }
+  const words = meta.body.split(/\s+/).filter(Boolean).length;
+  const paragraphs = meta.body.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith('#'));
+  const excerpt = meta.excerpt || clip(paragraphs.slice(0, 2).join(' ').replace(/[*`]/g, ''));
+  const coverPath = sitePath(meta.cover_image);
+  return {
+    fileName, slug, date, excerpt, coverPath,
+    url: `${SITE}/journal/${encodeURI(slug)}`,
+    relUrl: `/journal/${encodeURI(slug)}`,
+    title: meta.title,
+    humanDate: humanDate(date),
+    author: meta.author || 'The Fifth Wall Studio',
+    category: meta.category || 'Architecture & Planning',
+    coverAlt: meta.cover_alt || meta.title,
+    ogImage: absolute(sitePath(meta.og_image) || coverPath || '/images/projects/house-923/house-923-exterior.jpg'),
+    readTime: meta.read_time || `${Math.max(1, Math.ceil(words / 180))} min read`,
+    seoTitle: meta.meta_title || `${meta.title} | The Fifth Wall`,
+    seoDesc: clip(meta.meta_description || excerpt),
+    keywords: meta.keywords.length ? meta.keywords.join(', ') : 'Islamabad architecture, Pakistan luxury homes, The Fifth Wall',
+    bodyHtml: mdToHtml(meta.body),
+  };
 }
 
-foreach ($art in $articles) {
-  $related = $articles | Where-Object { $_.slug -ne $art.slug } | Select-Object -First 3
-  $relatedCards = ($related | ForEach-Object {
-    @"
-          <a href="$($_.relUrl)" class="related-card">
-            <span class="related-cat">$(Escape-Html $_.category)</span>
-            <h3>$(Escape-Html $_.title)</h3>
-            <span class="related-meta">$(Escape-Html $_.humanDate) &bull; $(Escape-Html $_.readTime)</span>
-          </a>
-"@
-  }) -join "`n"
+function renderPage(art, articles) {
+  const relatedCards = articles.filter((a) => a.slug !== art.slug).slice(0, 3).map((a) => `          <a href="${a.relUrl}" class="related-card">
+            <span class="related-cat">${esc(a.category)}</span>
+            <h3>${esc(a.title)}</h3>
+            <span class="related-meta">${esc(a.humanDate)} &bull; ${esc(a.readTime)}</span>
+          </a>`).join('\n');
 
-  $coverBlock = if ($art.coverPath) {
-    @"
-        <figure class="article-cover">
-          <img src="$($art.coverPath)" alt="$(Escape-Html $art.coverAlt)" width="1200" height="675" fetchpriority="high">
-        </figure>
-"@
-  } else { "" }
+  const coverBlock = art.coverPath ? `        <figure class="article-cover">
+          <img src="${esc(art.coverPath)}" alt="${esc(art.coverAlt)}" width="1200" height="675" fetchpriority="high">
+        </figure>` : '';
 
-  $waMsg = [uri]::EscapeDataString("Hi, I just read your architectural monograph `"$($art.title)`" on thefifthwall.pk and would like to discuss a project.")
+  const waMsg = encodeMsg(`Hi, I just read your architectural monograph "${art.title}" on thefifthwall.pk and would like to discuss a project.`);
 
-  $html = @"
-<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>$(Escape-Html $art.seoTitle)</title>
-  <meta name="description" content="$(Escape-Html $art.seoDesc)">
-  <meta name="keywords" content="$(Escape-Html $art.keywords)">
-  <meta name="author" content="$(Escape-Html $art.author)">
+  <title>${esc(art.seoTitle)}</title>
+  <meta name="description" content="${esc(art.seoDesc)}">
+  <meta name="keywords" content="${esc(art.keywords)}">
+  <meta name="author" content="${esc(art.author)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="geo.region" content="PK-IS">
   <meta name="geo.placename" content="Islamabad">
-  <link rel="canonical" href="$($art.url)">
+  <link rel="canonical" href="${art.url}">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
-  <meta property="og:url" content="$($art.url)">
+  <meta property="og:url" content="${art.url}">
   <meta property="og:site_name" content="The Fifth Wall Architecture Studio">
-  <meta property="og:title" content="$(Escape-Html $art.seoTitle)">
-  <meta property="og:description" content="$(Escape-Html $art.seoDesc)">
-  <meta property="og:image" content="$($art.ogImage)">
-  <meta property="article:published_time" content="$($art.date)">
-  <meta property="article:section" content="$(Escape-Html $art.category)">
+  <meta property="og:title" content="${esc(art.seoTitle)}">
+  <meta property="og:description" content="${esc(art.seoDesc)}">
+  <meta property="og:image" content="${art.ogImage}">
+  <meta property="article:published_time" content="${art.date}">
+  <meta property="article:section" content="${esc(art.category)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="$(Escape-Html $art.seoTitle)">
-  <meta name="twitter:description" content="$(Escape-Html $art.seoDesc)">
-  <meta name="twitter:image" content="$($art.ogImage)">
+  <meta name="twitter:title" content="${esc(art.seoTitle)}">
+  <meta name="twitter:description" content="${esc(art.seoDesc)}">
+  <meta name="twitter:image" content="${art.ogImage}">
 
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="/images/favicons/favicon-pakistan.svg">
@@ -233,7 +209,7 @@ foreach ($art in $articles) {
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thefifthwall.pk/" },
       { "@type": "ListItem", "position": 2, "name": "Studio Journal", "item": "https://thefifthwall.pk/blog" },
-      { "@type": "ListItem", "position": 3, "name": "$(Escape-Json $art.title)", "item": "$($art.url)" }
+      { "@type": "ListItem", "position": 3, "name": "${jsonStr(art.title)}", "item": "${art.url}" }
     ]
   }
   </script>
@@ -243,18 +219,18 @@ foreach ($art in $articles) {
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "$($art.url)"
+      "@id": "${art.url}"
     },
-    "headline": "$(Escape-Json $art.title)",
-    "description": "$(Escape-Json $art.seoDesc)",
-    "image": "$($art.ogImage)",
-    "datePublished": "$($art.date)",
-    "dateModified": "$($art.date)",
-    "articleSection": "$(Escape-Json $art.category)",
+    "headline": "${jsonStr(art.title)}",
+    "description": "${jsonStr(art.seoDesc)}",
+    "image": "${art.ogImage}",
+    "datePublished": "${art.date}",
+    "dateModified": "${art.date}",
+    "articleSection": "${jsonStr(art.category)}",
     "inLanguage": "en-PK",
     "author": {
       "@type": "Organization",
-      "name": "$(Escape-Json $art.author)",
+      "name": "${jsonStr(art.author)}",
       "url": "https://thefifthwall.pk/"
     },
     "publisher": {
@@ -363,7 +339,7 @@ foreach ($art in $articles) {
           <li><a href="/#contact">Contact</a></li>
         </ul>
       </nav>
-      <a href="https://wa.me/923437761250?text=$waMsg" target="_blank" rel="noopener noreferrer" class="btn-cta">Start a Project</a>
+      <a href="https://wa.me/923437761250?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-cta">Start a Project</a>
     </div>
   </header>
 
@@ -374,33 +350,33 @@ foreach ($art in $articles) {
         <span>/</span>
         <a href="/blog">Studio Journal</a>
         <span>/</span>
-        <span>$(Escape-Html $art.category)</span>
+        <span>${esc(art.category)}</span>
       </nav>
 
       <div class="article-meta">
-        <span class="cat-pill">$(Escape-Html $art.category)</span>
+        <span class="cat-pill">${esc(art.category)}</span>
         <span>&bull;</span>
-        <time datetime="$($art.date)">$(Escape-Html $art.humanDate)</time>
+        <time datetime="${art.date}">${esc(art.humanDate)}</time>
         <span>&bull;</span>
-        <span>$(Escape-Html $art.readTime)</span>
+        <span>${esc(art.readTime)}</span>
         <span>&bull;</span>
-        <span>By $(Escape-Html $art.author)</span>
+        <span>By ${esc(art.author)}</span>
       </div>
 
-      <h1 class="article-title">$(Escape-Html $art.title)</h1>
-      <p class="article-excerpt">$(Escape-Html $art.excerpt)</p>
+      <h1 class="article-title">${esc(art.title)}</h1>
+      <p class="article-excerpt">${esc(art.excerpt)}</p>
 
-$coverBlock
+${coverBlock}
 
       <div class="article-body">
-$($art.bodyHtml)
+${art.bodyHtml}
       </div>
 
       <section class="article-cta-box" aria-label="Architectural Consultation">
         <h2>Planning an Architectural Build in Islamabad or Across Pakistan?</h2>
         <p>Speak directly with our principal architects for CDA/DHA permit planning, 1 Kanal &amp; 2 Kanal custom residence design, or turnkey interior execution.</p>
         <div class="cta-actions">
-          <a href="https://wa.me/923437761250?text=$waMsg" target="_blank" rel="noopener noreferrer" class="btn-cta">Discuss on WhatsApp</a>
+          <a href="https://wa.me/923437761250?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-cta">Discuss on WhatsApp</a>
           <a href="/cost-estimator" class="btn-outline">Estimate Construction Cost</a>
           <a href="/blog" class="btn-outline">Back to Studio Journal</a>
         </div>
@@ -411,7 +387,7 @@ $($art.bodyHtml)
       <div class="container">
         <h2 class="related-heading">More from The Fifth Wall Studio Journal</h2>
         <div class="related-grid">
-$relatedCards
+${relatedCards}
         </div>
       </div>
     </section>
@@ -436,90 +412,57 @@ $relatedCards
     </div>
   </footer>
 </body>
-</html>
-"@
-
-  $outFile = Join-Path $outDir "$($art.slug).html"
-  [System.IO.File]::WriteAllText($outFile, $html, $utf8NoBom)
-  Write-Output "Generated: journal/$($art.slug).html"
+</html>`;
 }
 
-# Update sitemap.xml with all core pages + all standalone journal articles
-$today = (Get-Date).ToString("yyyy-MM-dd")
-$articleSitemapEntries = ($articles | ForEach-Object {
-  @"
-  <url>
-    <loc>$($_.url)</loc>
-    <lastmod>$($_.date)</lastmod>
+// One bad article must not stop the whole site from deploying, so it is skipped
+// with a warning in the build log.
+const loaded = [];
+for (const fileName of readdirSync(blogDir).filter((f) => f.endsWith('.md'))) {
+  try {
+    loaded.push(loadArticle(fileName));
+  } catch (err) {
+    console.warn(`WARNING: skipped content/blog/${fileName}: ${err.message}`);
+  }
+}
+// Oldest first, so a new article can never take over an existing page's address.
+loaded.sort((a, b) => a.date.localeCompare(b.date) || a.fileName.localeCompare(b.fileName));
+const articles = [];
+for (const art of loaded) {
+  if (articles.some((a) => a.slug === art.slug)) {
+    console.warn(`WARNING: skipped content/blog/${art.fileName}: another article already uses ${art.relUrl}`);
+  } else {
+    articles.push(art);
+  }
+}
+if (!articles.length) throw new Error('No articles found in content/blog');
+articles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+mkdirSync(outDir, { recursive: true });
+for (const art of articles) writeFileSync(join(outDir, `${art.slug}.html`), renderPage(art, articles));
+
+// blog.html falls back to this list when the GitHub API is unavailable.
+writeFileSync(join(blogDir, 'index.json'), JSON.stringify(articles.map((a) => a.fileName), null, 2) + '\n');
+
+// Rewrite only the journal entries; every other sitemap entry is left as it is.
+const sitemapFile = join(root, 'sitemap.xml');
+const otherEntries = readFileSync(sitemapFile, 'utf8')
+  .replace(/\s*<url>\s*<loc>[^<]*\/journal\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '')
+  .replace(/\s*<\/urlset>\s*$/, '');
+const journalEntries = articles.map((a) => `  <url>
+    <loc>${esc(a.url)}</loc>
+    <lastmod>${a.date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-"@
-}) -join "`n"
+  </url>`).join('\n');
+writeFileSync(sitemapFile, `${otherEntries}\n${journalEntries}\n</urlset>`);
 
-$cityPages = @(
-  "portfolio",
-  "architects-islamabad",
-  "architects-rawalpindi",
-  "architects-lahore",
-  "1-kanal-house-design-islamabad",
-  "10-marla-house-design-islamabad",
-  "farmhouse-architects-islamabad"
-) | Where-Object { Test-Path (Join-Path $root "$_.html") }
-$citySitemapEntries = ($cityPages | ForEach-Object {
-  @"
-  <url>
-    <loc>https://thefifthwall.pk/$_</loc>
-    <lastmod>$today</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-"@
-}) -join "`n"
+// Plain links on /blog, so search engines can reach every article.
+const blogFile = join(root, 'blog.html');
+const blogHtml = readFileSync(blogFile, 'utf8');
+const markers = /(<!-- journal-links:start[^>]*-->)[\s\S]*?(\s*<!-- journal-links:end -->)/;
+if (!markers.test(blogHtml)) throw new Error('blog.html is missing its journal-links markers');
+const links = articles.map((a) => `\n              <li><a href="${a.relUrl}">${esc(a.title)}</a></li>`).join('');
+writeFileSync(blogFile, blogHtml.replace(markers, (_, start, end) => start + links + end));
 
-$projectSitemapEntries = (Get-ChildItem (Join-Path $root "projects\*.html") -ErrorAction SilentlyContinue | ForEach-Object {
-  @"
-  <url>
-    <loc>https://thefifthwall.pk/projects/$($_.BaseName)</loc>
-    <lastmod>$today</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-"@
-}) -join "`n"
-
-$sitemap = @"
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://thefifthwall.pk/</loc>
-    <lastmod>$today</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://thefifthwall.pk/services</loc>
-    <lastmod>$today</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thefifthwall.pk/cost-estimator</loc>
-    <lastmod>$today</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thefifthwall.pk/blog</loc>
-    <lastmod>$today</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-$citySitemapEntries
-$projectSitemapEntries
-$articleSitemapEntries
-</urlset>
-"@
-
-[System.IO.File]::WriteAllText((Join-Path $root "sitemap.xml"), $sitemap, $utf8NoBom)
-Write-Output "Updated sitemap.xml with $($articles.Count) journal article URLs."
+console.log(`Built ${articles.length} journal pages, sitemap.xml and the /blog links.`);

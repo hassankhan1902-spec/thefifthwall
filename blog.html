@@ -1234,14 +1234,16 @@
           </div>
           <noscript>
             <ul style="list-style:none; display:grid; gap:14px;">
+              <!-- journal-links:start (filled in by scripts/build-journal.mjs) -->
               <li><a href="/journal/architecture-style-calculator">The Construction &amp; Architecture Style Calculator</a></li>
               <li><a href="/journal/warm-architecture">Warm Architectural Minimalism: How to Design a Modern Luxury Home in Islamabad</a></li>
-              <li><a href="/journal/navigating-cda-building-byelaws-islamabad">Navigating CDA Building Byelaws in Islamabad</a></li>
-              <li><a href="/journal/designing-1-kanal-luxury-residences-in-islamabad">Designing 1 Kanal Luxury Residences in Islamabad</a></li>
+              <li><a href="/journal/navigating-cda-building-byelaws-islamabad">Navigating CDA Building Byelaws: A Guide for Custom Homeowners in Islamabad</a></li>
+              <li><a href="/journal/designing-1-kanal-luxury-residences-in-islamabad">Designing 1 Kanal Luxury Residences in Islamabad: Climate Orientation, Margalla Daylight &amp; Spatial Drama</a></li>
               <li><a href="/journal/turnkey-contracting-vs-item-rate-grey-structure">Turnkey Contracting vs. Item-Rate Grey Structure: The True Cost of Building in Pakistan</a></li>
-              <li><a href="/journal/navigating-cda-rda-dha-building-regulations-2026">Navigating CDA, RDA &amp; DHA Building Regulations (2026 Edition)</a></li>
+              <li><a href="/journal/navigating-cda-rda-dha-building-regulations-2026">Navigating CDA, RDA &amp; DHA Building Regulations (2026 Edition): Avoid Costly Permitting Delays</a></li>
               <li><a href="/journal/monolithic-travertine-and-rift-cut-walnut">Monolithic Travertine &amp; Rift-Cut Walnut: Sourcing Tactile Materiality for Pakistani Interiors</a></li>
-              <li><a href="/journal/seismic-zone-2b-3-engineering-in-islamabad">Seismic Zone 2B/3 Engineering in Islamabad</a></li>
+              <li><a href="/journal/seismic-zone-2b-3-engineering-in-islamabad">Seismic Zone 2B/3 Engineering in Islamabad: Structural Intelligence Behind Elegant Cantilevers</a></li>
+              <!-- journal-links:end -->
             </ul>
           </noscript>
         </div>
@@ -1773,21 +1775,11 @@
       applyFilters();
     }
 
-    const STANDALONE_SLUGS = new Set([
-      'architecture-style-calculator',
-      'warm-architecture',
-      'navigating-cda-building-byelaws-islamabad',
-      'designing-1-kanal-luxury-residences-in-islamabad',
-      'turnkey-contracting-vs-item-rate-grey-structure',
-      'navigating-cda-rda-dha-building-regulations-2026',
-      'monolithic-travertine-and-rift-cut-walnut',
-      'seismic-zone-2b-3-engineering-in-islamabad'
-    ]);
-
+    // Every article gets its own page at deploy time (scripts/build-journal.mjs).
     function getStandaloneUrl(art) {
       if (!art || !art.id) return null;
       const cleanSlug = art.id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
-      return STANDALONE_SLUGS.has(cleanSlug) ? `/journal/${cleanSlug}` : null;
+      return `/journal/${cleanSlug}`;
     }
 
     function populateFeaturedHero(art) {
