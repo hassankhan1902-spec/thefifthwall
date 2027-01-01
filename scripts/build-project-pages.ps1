@@ -42,12 +42,12 @@ $projects = @(
     quote = "From architectural drawings and society approvals in Naval Anchorage right down to custom walk-in wardrobes and lighting levels, having one unified studio manage both architecture and interiors eliminated every contractor headache."
     quoteAuthor = "Homeowner · House 923, Naval Anchorage Islamabad"
     images = @(
-      @{ src = "/images/projects/house-923/house-923-exterior.jpg"; caption = "Exterior Facade — Geometric cantilevered overhangs, travertine cladding &amp; warm soffit lighting in Naval Anchorage, Islamabad" },
-      @{ src = "/images/projects/house-923/house-923-foyer.jpg"; caption = "Double-Height Entrance Foyer — Vertical volume, natural stone flooring &amp; layered ambient illumination" },
-      @{ src = "/images/projects/house-923/house-923-tv-lounge.jpg"; caption = "Family TV Lounge — Custom walnut slatted joinery, marble media wall &amp; recessed perimeter lighting" },
-      @{ src = "/images/projects/house-923/house-923-master-bed.jpg"; caption = "Master Bedroom Suite — Upholstered headboard paneling, warm neutral palette &amp; acoustic serenity" },
-      @{ src = "/images/projects/house-923/house-923-closet.jpg"; caption = "Walk-In Dressing Room — Bespoke floor-to-ceiling glass wardrobes with integrated warm LED strips" },
-      @{ src = "/images/projects/house-923/house-923-bathroom.jpg"; caption = "Master Bathroom — Honed travertine stone walls, floating vanity &amp; brushed architectural brass fixtures" }
+      @{ src = "/images/projects/house-923/house-923-exterior.jpg"; caption = "Exterior Facade — Arched openings, red-tiled roofs, cream banded walls &amp; an ornate black metal gate" },
+      @{ src = "/images/projects/house-923/house-923-foyer.jpg"; caption = "Entrance Foyer — Dark panelled walls, round mirror, timber console &amp; brass-toned chandelier" },
+      @{ src = "/images/projects/house-923/house-923-tv-lounge.jpg"; caption = "Family TV Lounge — Dark panelled walls, lit timber bookshelves &amp; tufted seating beside a glazed staircase" },
+      @{ src = "/images/projects/house-923/house-923-master-bed.jpg"; caption = "Master Bedroom — Grey panelled walls, upholstered bed, cove-lit ceiling &amp; green accents" },
+      @{ src = "/images/projects/house-923/house-923-closet.jpg"; caption = "Walk-In Dressing Room — Glass-fronted wardrobes with built-in linear lighting, dark drawers &amp; herringbone floor" },
+      @{ src = "/images/projects/house-923/house-923-bathroom.jpg"; caption = "Master Bathroom — Veined marble-look walls, floating timber vanity, fluted glass shower screen &amp; brass-toned fixtures" }
     )
   },
   @{
@@ -78,9 +78,9 @@ $projects = @(
     quote = "Our G-9 Markaz executive suite feels calm, timeless, and genuinely bespoke—clients notice the acoustic quietude and custom walnut library the moment they step in."
     quoteAuthor = "Executive Principal · G-9 Markaz, Islamabad"
     images = @(
-      @{ src = "/images/projects/office-g9/office-g9-executive.jpg"; caption = "Executive Suite — Custom walnut backdrop, architectural desk composition &amp; warm cove lighting in G-9 Markaz, Islamabad" },
-      @{ src = "/images/projects/office-g9/office-g9-lounge.jpg"; caption = "Executive Library &amp; Consultation Lounge — Floor-to-ceiling millwork, integrated shelf lighting &amp; tailored seating" },
-      @{ src = "/images/projects/office-g9/project-office-g9.jpg"; caption = "Workspace Overview — Cohesive material palette uniting dark timber, matte stone &amp; acoustic glazing" }
+      @{ src = "/images/projects/office-g9/office-g9-executive.jpg"; caption = "Executive Office — Dark timber desk, slatted wall panelling, pendant lights &amp; full-width windows" },
+      @{ src = "/images/projects/office-g9/office-g9-lounge.jpg"; caption = "Library Lounge — Full-wall lit shelving, slatted wall panelling, dark sofa &amp; pale stone-look media wall" },
+      @{ src = "/images/projects/office-g9/project-office-g9.jpg"; caption = "Executive Office Overview — View past the seating area to the desk, with dark reflective wall panels &amp; cove lighting" }
     )
   },
   @{
@@ -145,11 +145,11 @@ $projects = @(
     quote = "Transforming a multi-level commercial space into a flowing luxury salon required deep acoustic discipline and spatial finesse. The Fifth Wall delivered curved micro-cement portals, custom brass styling islands, and an intimate client espresso lounge that our clientele constantly admires."
     quoteAuthor = "Mehak J. & Co-Founders · Swat, KPK"
     images = @(
-      @{ src = "/images/projects/mehak-salon/mehak-salon-interior.jpg"; caption = "Reception &amp; Waiting Sanctuary — Curved micro-cement archways, fluted cladding &amp; halo cove lighting" },
-      @{ src = "/images/projects/mehak-salon/mehak-salon-styling.jpg"; caption = "Hair Styling Floor — Custom brass-accented styling stations with high-CRI mirror illumination" },
-      @{ src = "/images/projects/mehak-salon/mehak-salon-cafe.jpg"; caption = "Client Espresso Bar &amp; Lounge — Bespoke counter millwork &amp; warm hospitality lighting" },
-      @{ src = "/images/projects/mehak-salon/mehak-salon-washroom.jpg"; caption = "Architectural Washroom Detail — Tactile stone basin, indirect backlighting &amp; brass fittings" },
-      @{ src = "/images/projects/mehak-salon/mehak-salon-facade.jpg"; caption = "Completed Exterior Facade — Contemporary commercial landmark elevation in Swat, KPK" }
+      @{ src = "/images/projects/mehak-salon/mehak-salon-interior.jpg"; caption = "Salon Interior — Backlit fluted partitions with rounded corners, curved ceiling lights &amp; marble-look floor" },
+      @{ src = "/images/projects/mehak-salon/mehak-salon-styling.jpg"; caption = "Hair Styling Floor — Central island with tall rounded mirrors, grey styling chairs &amp; a large backlit ceiling panel" },
+      @{ src = "/images/projects/mehak-salon/mehak-salon-cafe.jpg"; caption = "Reception &amp; Lounge — Curved white reception desk, rounded sofas &amp; sculptural ceiling lights" },
+      @{ src = "/images/projects/mehak-salon/mehak-salon-washroom.jpg"; caption = "Washroom — Stone-look vessel basin, curved backlit wall panels &amp; dark speckled floor" },
+      @{ src = "/images/projects/mehak-salon/mehak-salon-facade.jpg"; caption = "Exterior Facade — Tall lit arches, sand-toned cladding &amp; illuminated Mehak signage" }
     )
   }
 )
@@ -353,7 +353,7 @@ $imageObjectsLd
         <span class="eyebrow">$($proj.category)</span>
         <h1>$($proj.name)</h1>
         <p class="lead">$(EscH $proj.lead)</p>
-        <img src="$heroImg" alt="$plainName — Architectural Photography by The Fifth Wall" class="hero-banner" width="1180" height="620" fetchpriority="high">
+        <img src="$heroImg" alt="$plainName — $($proj.images[0].caption -replace '&amp;','&')" class="hero-banner" width="1180" height="620" fetchpriority="high">
       </div>
     </section>
 

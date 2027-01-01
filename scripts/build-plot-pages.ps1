@@ -20,7 +20,7 @@ $plots = @(
     h1 = "1 Kanal House Design &amp; Turnkey Construction in Islamabad"
     intro = "A 1 Kanal (50' × 90') plot is the signature residential footprint across Islamabad and Rawalpindi—big enough for dramatic double-height volumes, private courtyards, and five en-suite bedrooms, yet governed by strict CDA, DHA, and Bahria Town setback rules. From our F-11 Markaz studio, The Fifth Wall unifies architecture, structural engineering, permits, and luxury interiors under one roof."
     hero = "/images/projects/house-923/house-923-exterior.jpg"
-    heroAlt = "House 923 — 1 Kanal modern residential architecture in Naval Anchorage Islamabad by The Fifth Wall"
+    heroAlt = "House 923, Naval Anchorage, Islamabad — Villa exterior with arched openings and red-tiled roofs, by The Fifth Wall"
     specs = @(
       @{ label = "Standard Plot Dimensions"; val = "50' × 90' (4,500 sqft / 500 sq yd)" },
       @{ label = "Typical Covered Area (2 Floors)"; val = "4,600 – 5,400 sqft (6,800+ sqft with Basement)" },
