@@ -1,12 +1,12 @@
 // Visitor statistics for thefifthwall.pk (Google Analytics 4 and Microsoft Clarity).
 //
-// To switch on: paste the two IDs below. While both are empty, this file does
+// To switch off: empty the two IDs below. While both are empty, this file does
 // nothing: no banner, no cookies and no requests to Google or Microsoft.
 // Neither ID is a secret. Both are visible on every site that uses them.
 (function () {
   'use strict';
 
-  var GA4_ID = '';      // looks like G-XXXXXXXXXX
+  var GA4_ID = 'G-SRFHQ0TFTF';
   var CLARITY_ID = '10285s2a4xn';
 
   var HOSTS = ['thefifthwall.pk', 'www.thefifthwall.pk'];  // previews are never counted
