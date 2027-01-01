@@ -20,7 +20,7 @@ $plots = @(
     h1 = "1 Kanal House Design &amp; Turnkey Construction in Islamabad"
     intro = "A 1 Kanal (50' × 90') plot is the signature residential footprint across Islamabad and Rawalpindi—big enough for dramatic double-height volumes, private courtyards, and five en-suite bedrooms, yet governed by strict CDA, DHA, and Bahria Town setback rules. From our F-11 Markaz studio, The Fifth Wall unifies architecture, structural engineering, permits, and luxury interiors under one roof."
     hero = "/images/projects/house-923/house-923-exterior.jpg"
-    heroAlt = "House 923 — 1 Kanal modern residential architecture in Naval Anchorage Islamabad by The Fifth Wall"
+    heroAlt = "House 923, Naval Anchorage, Islamabad — Villa exterior with arched openings and red-tiled roofs, by The Fifth Wall"
     specs = @(
       @{ label = "Standard Plot Dimensions"; val = "50' × 90' (4,500 sqft / 500 sq yd)" },
       @{ label = "Typical Covered Area (2 Floors)"; val = "4,600 – 5,400 sqft (6,800+ sqft with Basement)" },
@@ -39,8 +39,8 @@ $plots = @(
     societies = @("CDA Sectors (F-6, F-7, F-8, F-10, F-11, E-7, E-11, D-12, G-11)", "DHA Islamabad Phase 2 &amp; Phase 5", "Bahria Town Phase 7, Phase 8 &amp; Bahria Enclave", "Naval Anchorage Islamabad", "Gulberg Residencia", "B-17 Multi Gardens &amp; Faisal Hills", "Top City-1 &amp; Mumtaz City", "DHA Lahore &amp; Bahria Town Lahore (Design Commissions)")
     featuredProject = @{
       name = "House 923 &middot; Naval Anchorage, Islamabad"
-      meta = "1 Kanal Contemporary Villa &middot; Architecture &amp; Turnkey Interiors"
-      summary = "A completed Islamabad residence combining monolithic stone and warm timber facade planes, a double-height entry foyer, travertine master bath suites, custom walk-in wardrobes, and layered evening illumination."
+      meta = "1 Kanal Villa &middot; Architecture &amp; Turnkey Interiors"
+      summary = "A completed Islamabad residence combining an arched, red-tile-roofed exterior, a dark panelled entry foyer, a marble-look master bathroom, custom walk-in wardrobes, and layered evening illumination."
       imgs = @(
         "/images/projects/house-923/house-923-exterior.jpg",
         "/images/projects/house-923/house-923-tv-lounge.jpg",
