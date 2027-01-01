@@ -7,7 +7,7 @@
   'use strict';
 
   var GA4_ID = '';      // looks like G-XXXXXXXXXX
-  var CLARITY_ID = '';  // looks like abcdefghij
+  var CLARITY_ID = '10285s2a4xn';
 
   var HOSTS = ['thefifthwall.pk', 'www.thefifthwall.pk'];  // previews are never counted
   var KEY = 'tfw_analytics_choice';                        // 'yes' or 'no'
