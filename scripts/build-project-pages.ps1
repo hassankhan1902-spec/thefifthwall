@@ -25,6 +25,7 @@ $projects = @(
     scope = "Full Architecture, Society Approvals &amp; Turnkey Interior Fit-Out"
     status = "Completed Residence"
     relatedLink = @{ href = "/1-kanal-house-design-islamabad"; label = "1 Kanal House Design in Islamabad" }
+    interiorLink = @{ href = "/interior-designer-islamabad"; label = "Interior Designer in Islamabad" }
     cityLink = @{ href = "/architects-islamabad"; label = "Architects in Islamabad" }
     lead = "Positioned in Islamabad's Naval Anchorage enclave, House 923 unifies geometric cantilevered architecture with warm, tactile interior minimalism—executed under one roof from initial plot planning and society approvals to custom walnut joinery and travertine stone bathrooms."
     narrative = @(
@@ -94,6 +95,7 @@ $projects = @(
     scope = "Complete Interior Architecture, Custom Furniture, Staircase &amp; Lighting Design"
     status = "Completed Private Residence"
     relatedLink = @{ href = "/1-kanal-house-design-islamabad"; label = "Luxury 1 &amp; 2 Kanal Residence Design" }
+    interiorLink = @{ href = "/interior-designer-islamabad"; label = "Interior Design by Our Islamabad Studio" }
     cityLink = @{ href = "/architects-lahore"; label = "Architects &amp; Interior Designers in Lahore" }
     lead = "Designed for an executive family in Lahore, Osama House pairs refined architectural restraint with rich, tactile drama—anchored by a sculptural helical staircase, book-matched Turkish marble, and bespoke formal entertaining rooms."
     narrative = @(
@@ -159,6 +161,12 @@ foreach ($proj in $projects) {
   $plainName = ($proj.name -replace '&amp;','&')
   $wa = [uri]::EscapeDataString("Hi, I saw your $plainName case study on thefifthwall.pk and would like to discuss a similar project.")
   $heroImg = $proj.images[0].src
+
+  # Optional extra link, for projects whose relatedLink is not already the interior designer page
+  $interiorLinkHtml = ""
+  if ($proj.interiorLink) {
+    $interiorLinkHtml = " &middot; <a href=`"$($proj.interiorLink.href)`" style=`"color:var(--br); text-decoration:underline;`">$($proj.interiorLink.label)</a>"
+  }
 
   $narrativeHtml = ($proj.narrative | ForEach-Object { "            <p>$(EscH $_)</p>" }) -join "`n"
   $highlightsHtml = ($proj.highlights | ForEach-Object { "            <li>$_</li>" }) -join "`n"
@@ -372,7 +380,7 @@ $imageObjectsLd
           <span class="eyebrow">Architectural Narrative</span>
           <h2 class="section-title">Spatial Brief &amp; Material Execution</h2>
 $narrativeHtml
-          <p style="margin-top:24px; font-size:0.92rem; color:var(--sg);">Related services: <a href="$($proj.relatedLink.href)" style="color:var(--br); text-decoration:underline;">$($proj.relatedLink.label)</a> &middot; <a href="$($proj.cityLink.href)" style="color:var(--br); text-decoration:underline;">$($proj.cityLink.label)</a></p>
+          <p style="margin-top:24px; font-size:0.92rem; color:var(--sg);">Related services: <a href="$($proj.relatedLink.href)" style="color:var(--br); text-decoration:underline;">$($proj.relatedLink.label)</a>$interiorLinkHtml &middot; <a href="$($proj.cityLink.href)" style="color:var(--br); text-decoration:underline;">$($proj.cityLink.label)</a></p>
         </div>
         <aside class="hi-box">
           <h3>Key Design Details</h3>
