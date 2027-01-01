@@ -1615,6 +1615,21 @@
       font-size: 0.9rem;
     }
 
+    /* Clears the floating WhatsApp button when scrolled into view */
+    .form-success-msg {
+      scroll-margin-bottom: 90px;
+    }
+
+    .form-success-msg .btn-submit {
+      margin: 14px 0;
+    }
+
+    .form-success-msg p a {
+      color: var(--wh);
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+    }
+
     /* ─── FOOTER ──────────────────────────────────────── */
     .site-footer {
       background: var(--ch-dark);
@@ -3100,7 +3115,7 @@
           <!-- Consultation Form -->
           <div class="contact-form-card">
             <h3 style="font-size:1.75rem; color:var(--wh); margin-bottom:8px;">Request a Consultation</h3>
-            <p style="font-size:0.86rem; color:var(--sg-light); margin-bottom:24px;">Fill in your project brief or click WhatsApp below for immediate response.</p>
+            <p style="font-size:0.86rem; color:var(--sg-light); margin-bottom:24px;">Fill in your project brief and we will open WhatsApp with your message ready. Press send there to reach us.</p>
 
             <form data-clarity-mask="true" id="consultForm" onsubmit="handleFormSubmit(event)">
               <div class="form-group-row">
@@ -3150,12 +3165,17 @@
               </div>
 
               <button type="submit" class="btn-submit" id="submitBtn">
-                Send Project Brief
+                Continue in WhatsApp
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
               </button>
 
-              <div class="form-success-msg" id="formSuccessMsg">
-                Thank you! Your inquiry has been forwarded to our principal design team. We will contact you within 24 hours.
+              <div role="status">
+                <div class="form-success-msg" id="formSuccessMsg">
+                  <p><strong id="formStatusTitle"></strong> <span id="formStatusText"></span></p>
+                  <!-- Typed details are added on click, never stored in these links, so visitor statistics can't record them -->
+                  <a href="https://wa.me/923437761250" id="formWhatsAppLink" target="_blank" rel="noopener noreferrer" class="btn-submit">Open WhatsApp</a>
+                  <p>Prefer not to use WhatsApp? Call <a href="tel:+923437761250" style="white-space:nowrap;">+92 343 776 1250</a> or email <a href="mailto:thefifthwall.pk@gmail.com" id="formEmailLink">thefifthwall.pk@gmail.com</a>.</p>
+                </div>
               </div>
             </form>
           </div>
@@ -3727,30 +3747,61 @@
     });
 
     // ── FORM SUBMISSION HANDLER ──
+    // The form sends nothing itself: it opens WhatsApp with the brief filled in,
+    // and the studio only receives it once the visitor presses send there.
+    function buildBrief() {
+      const value = id => document.getElementById(id).value.trim();
+      return [
+        'Hi The Fifth Wall,',
+        '',
+        `My name is ${value('clientName')}.`,
+        `Contact: ${value('clientContact')}`,
+        `Project Nature: ${value('projectType')}`,
+        `Plot Typology: ${value('projectPlotSize')}`,
+        `Location: ${value('projectLoc')}`,
+        `Brief: ${value('clientMsg')}`
+      ].join('\n');
+    }
+
+    // Must be called straight from a click or submit, or browsers may block the new tab.
+    // Returns false if it was blocked.
+    function openWhatsAppBrief() {
+      const tab = window.open(whatsAppBriefUrl(), '_blank');
+      if (tab) tab.opener = null;
+      return !!tab;
+    }
+
+    function whatsAppBriefUrl() {
+      return `https://wa.me/923437761250?text=${encodeURIComponent(buildBrief())}`;
+    }
+
     function handleFormSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('clientName').value;
-      const contact = document.getElementById('clientContact').value;
-      const type = document.getElementById('projectType').value;
-      const plot = document.getElementById('projectPlotSize') ? document.getElementById('projectPlotSize').value : '';
-      const location = document.getElementById('projectLoc').value;
-      const msg = document.getElementById('clientMsg').value;
+      const opened = openWhatsAppBrief();
 
-      const submitBtn = document.getElementById('submitBtn');
-      const successMsg = document.getElementById('formSuccessMsg');
+      document.getElementById('formStatusTitle').textContent = opened
+        ? 'Almost done: press send in WhatsApp.'
+        : 'WhatsApp did not open.';
+      document.getElementById('formStatusText').textContent = opened
+        ? 'We only receive your brief once you send it there. If WhatsApp did not open, use the button below.'
+        : 'Your brief has not been sent yet. Use the button below, then press send in WhatsApp.';
 
-      submitBtn.innerHTML = 'Sending Brief...';
-      submitBtn.style.pointerEvents = 'none';
-
-      setTimeout(() => {
-        submitBtn.style.display = 'none';
-        successMsg.style.display = 'block';
-
-        // Auto-open WhatsApp with pre-filled message for convenience
-        const waText = `Hi The Fifth Wall,%0A%0AMy name is ${encodeURIComponent(name)}.%0AContact: ${encodeURIComponent(contact)}%0AProject Nature: ${encodeURIComponent(type)}%0APlot Typology: ${encodeURIComponent(plot)}%0ALocation: ${encodeURIComponent(location)}%0ABrief: ${encodeURIComponent(msg)}`;
-        window.open(`https://wa.me/923437761250?text=${waText}`, '_blank');
-      }, 700);
+      const status = document.getElementById('formSuccessMsg');
+      status.style.display = 'block';
+      status.scrollIntoView({ block: 'nearest' });
     }
+
+    document.getElementById('formWhatsAppLink').addEventListener('click', e => {
+      e.preventDefault();
+      // If new tabs are blocked, use this one. The browser's back button returns to the form.
+      if (!openWhatsAppBrief()) window.location.href = whatsAppBriefUrl();
+    });
+
+    document.getElementById('formEmailLink').addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'mailto:thefifthwall.pk@gmail.com?subject=' +
+        encodeURIComponent('Project brief') + '&body=' + encodeURIComponent(buildBrief().replace(/\n/g, '\r\n'));
+    });
 
     // ── MANUAL CLIENT REVIEWS MANAGEMENT (LOCAL STORAGE & MODAL) ──
     const reviewModal = document.getElementById('reviewModal');
