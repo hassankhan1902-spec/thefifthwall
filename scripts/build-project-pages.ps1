@@ -19,25 +19,25 @@ $projects = @(
     name = "House 923 · Naval Anchorage"
     city = "Islamabad"
     title = "House 923 Naval Anchorage Islamabad | Villa Case Study"
-    desc = "Inside House 923 in Naval Anchorage, Islamabad: a 1 Kanal modern villa with cantilevered canopies, double-height foyer & travertine baths."
+    desc = "Inside House 923 in Naval Anchorage, Islamabad: a 1 Kanal villa with arched openings, red-tiled roofs, dark panelled living spaces & marble-look baths."
     category = "Residential Architecture &amp; Turnkey Interiors"
     location = "Naval Anchorage, Islamabad"
     scope = "Full Architecture, Society Approvals &amp; Turnkey Interior Fit-Out"
     status = "Completed Residence"
     relatedLink = @{ href = "/1-kanal-house-design-islamabad"; label = "1 Kanal House Design in Islamabad" }
     cityLink = @{ href = "/architects-islamabad"; label = "Architects in Islamabad" }
-    lead = "Positioned in Islamabad's Naval Anchorage enclave, House 923 unifies geometric cantilevered architecture with warm, tactile interior minimalism—executed under one roof from initial plot planning and society approvals to custom walnut joinery and travertine stone bathrooms."
+    lead = "Positioned in Islamabad's Naval Anchorage enclave, House 923 pairs an arched, red-tile-roofed exterior with dark panelled, warmly lit interiors—executed under one roof from initial plot planning and society approvals to custom timber joinery and marble-look bathrooms."
     narrative = @(
-      "Rather than treating exterior elevation and interior decoration as separate commissions, our F-11 Markaz studio designed House 923 from the inside out. Deep cantilevered concrete canopies shield southern and western glazing from Islamabad's peak summer sun while framing views onto private landscaped terraces.",
-      "Stepping inside, a soaring double-height entrance foyer establishes immediate vertical drama and natural stack-effect ventilation. Primary family living spaces pair rift-sawn American walnut media walls and book-matched marble surrounds with concealed 2700K cove illumination.",
-      "Upstairs and across the private bedroom wing, bespoke floor-to-ceiling walk-in dressing suites with bronze-tinted glass and monolithic honed travertine master bathrooms bring boutique-hotel calm to everyday family life."
+      "Rather than treating exterior elevation and interior decoration as separate commissions, our F-11 Markaz studio designed House 923 from the inside out. Arched openings, cream banded walls and red-tiled roofs give the villa its character, set behind an ornate black metal gate.",
+      "Stepping inside, the entrance foyer sets dark panelled walls against a round mirror, timber console and brass-toned chandelier. The family TV lounge continues the panelling with lit timber bookshelves, tufted seating and concealed cove illumination.",
+      "Upstairs and across the private bedroom wing, a walk-in dressing room with glass-fronted wardrobes and a master bathroom with veined marble-look walls bring boutique-hotel calm to everyday family life."
     )
     highlights = @(
-      "Cantilevered thermal overhangs engineered for Islamabad's sun path &amp; Seismic Zone 2B",
-      "Grand double-height entrance foyer with sculptural chandelier &amp; natural daylighting",
-      "Custom rift-sawn walnut TV lounge millwork &amp; book-matched marble feature planes",
+      "Villa exterior with arched openings, red-tiled roofs &amp; an ornate metal gate",
+      "Entrance foyer with dark panelled walls, round mirror &amp; brass-toned chandelier",
+      "TV lounge with dark panelling &amp; lit timber bookshelves",
       "Walk-in dressing suite with integrated linear LED wardrobe lighting",
-      "Monolithic travertine master bathroom with floating vanity &amp; frameless glass shower"
+      "Marble-look master bathroom with floating vanity &amp; fluted glass shower screen"
     )
     quote = "From architectural drawings and society approvals in Naval Anchorage right down to custom walk-in wardrobes and lighting levels, having one unified studio manage both architecture and interiors eliminated every contractor headache."
     quoteAuthor = "Homeowner · House 923, Naval Anchorage Islamabad"
@@ -122,7 +122,7 @@ $projects = @(
     name = "Mehak Salon &amp; Academy · Swat"
     city = "Swat, KPK"
     title = "Mehak Salon & Academy Swat | Commercial Architecture Study"
-    desc = "Multi-storey luxury salon & beauty academy in Swat, KPK featuring curved micro-cement arches, custom brass styling islands & client cafe."
+    desc = "Multi-storey luxury salon & beauty academy in Swat, KPK featuring backlit fluted partitions, a mirrored styling island & client cafe."
     category = "Commercial Architecture &amp; Flagship Salon Fit-Out"
     location = "Swat, Khyber Pakhtunkhwa (KPK)"
     scope = "Facade Redesign, Multi-Level Spatial Flow, Custom Brass Millwork &amp; Lighting"
@@ -132,12 +132,12 @@ $projects = @(
     lead = "A multi-storey commercial flagship in Swat, KPK uniting a luxury beauty salon, professional training academy, and client espresso bar inside a calm, sculptural micro-cement and brushed-brass architectural envelope."
     narrative = @(
       "High-traffic salons often struggle with visual clutter, hair-dryer noise, and cramped circulation. For Mehak Salon &amp; Academy, The Fifth Wall re-engineered the entire multi-level building—separating energetic hair-styling floors from quiet VIP facial suites, training classrooms, and an inviting guest coffee lounge.",
-      "Softly curved micro-cement archways and fluted architectural wall panels guide visitors intuitively from the reception sanctuary deeper into the plan, while custom brass-framed styling islands incorporate concealed power, flattering high-CRI mirror lighting, and hidden tool storage.",
+      "Backlit fluted partitions with rounded corners and curved ceiling lights guide visitors intuitively from the reception sanctuary deeper into the plan, while custom brass-framed styling islands incorporate concealed power, flattering high-CRI mirror lighting, and hidden tool storage.",
       "Outside, a crisp modern facade gives the brand an unmistakable landmark presence in Swat after dusk."
     )
     highlights = @(
       "Multi-storey acoustic &amp; functional zoning across salon floor, academy &amp; VIP rooms",
-      "Curved micro-cement portals &amp; fluted architectural wall cladding",
+      "Backlit fluted partitions with rounded corners &amp; curved ceiling lights",
       "Custom brass styling islands engineered with high-CRI flattering mirror illumination",
       "Dedicated client espresso bar &amp; lounge sanctuary",
       "Modern illuminated commercial exterior facade &amp; luxury stone washrooms"

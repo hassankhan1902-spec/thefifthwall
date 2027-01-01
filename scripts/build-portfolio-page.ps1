@@ -187,11 +187,11 @@ $html = @'
           <div class="work-body">
             <span class="work-loc">Naval Anchorage &middot; Islamabad</span>
             <h2><a href="/projects/house-923-naval-anchorage-islamabad">House 923 &middot; Naval Anchorage</a></h2>
-            <p>A contemporary 1 Kanal private residence pairing cantilevered solar overhangs and a double-height entrance foyer with custom rift-sawn walnut media walls, walk-in glass wardrobes, and monolithic travertine bathrooms.</p>
+            <p>A 1 Kanal private residence pairing arched openings and red-tiled roofs with dark panelled living spaces, lit timber bookshelves, walk-in glass wardrobes, and marble-look bathrooms.</p>
             <div class="tag-row">
               <span class="tag">6 Room Photos</span>
-              <span class="tag">Cantilevered Facade</span>
-              <span class="tag">Travertine Baths</span>
+              <span class="tag">Arched Facade</span>
+              <span class="tag">Marble-Look Baths</span>
               <span class="tag">Turnkey Fit-Out</span>
             </div>
             <div class="work-actions">
@@ -253,10 +253,10 @@ $html = @'
           <div class="work-body">
             <span class="work-loc">Swat &middot; Khyber Pakhtunkhwa</span>
             <h2><a href="/projects/mehak-salon-swat">Mehak Salon &amp; Academy</a></h2>
-            <p>A multi-storey commercial landmark uniting energetic hair-styling floors, quiet VIP treatment suites, training masterclass rooms, and an integrated client espresso bar wrapped in curved micro-cement portals and brass islands.</p>
+            <p>A multi-storey commercial landmark uniting energetic hair-styling floors, quiet VIP treatment suites, training masterclass rooms, and an integrated client espresso bar set among backlit fluted partitions and curved ceiling lights.</p>
             <div class="tag-row">
               <span class="tag">5 Flagship Photos</span>
-              <span class="tag">Micro-Cement Portals</span>
+              <span class="tag">Backlit Partitions</span>
               <span class="tag">Brass Joinery</span>
               <span class="tag">Client Espresso Bar</span>
             </div>
