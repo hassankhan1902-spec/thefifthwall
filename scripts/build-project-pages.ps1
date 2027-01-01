@@ -60,7 +60,7 @@ $projects = @(
     location = "G-9 Markaz, Islamabad"
     scope = "Executive Space Planning, Acoustic Partitions, Custom Joinery &amp; Lighting"
     status = "Completed Commercial Workspace"
-    relatedLink = @{ href = "/services#interiors"; label = "Commercial &amp; Turnkey Interior Architecture" }
+    relatedLink = @{ href = "/interior-designer-islamabad"; label = "Commercial &amp; Turnkey Interior Architecture" }
     cityLink = @{ href = "/architects-islamabad"; label = "Architects in Islamabad" }
     lead = "Designed for strategic leadership and high-stakes client consultations in G-9 Markaz, Islamabad, this executive headquarters balances acoustic privacy with warm, authoritative materiality."
     narrative = @(
@@ -113,8 +113,8 @@ $projects = @(
     images = @(
       @{ src = "/images/projects/osama-house/osama-house-staircase.jpg"; caption = "Sculptural Curved Staircase — Sweeping helical geometry with natural stone treads &amp; warm linear lighting" },
       @{ src = "/images/projects/osama-house/osama-house-lounge.jpg"; caption = "Formal Lounge — Midnight velvet acoustic wall paneling paired with book-matched Turkish marble" },
-      @{ src = "/images/projects/osama-house/osama-house-dining.jpg"; caption = "Formal Dining Suite — Custom dining table, architectural ceiling coves &amp; brass accents" },
-      @{ src = "/images/projects/osama-house/osama-house-master-suite.jpg"; caption = "Master Bedroom Suite — Tailored headboard joinery, soft neutral textures &amp; concealed ambient lighting" }
+      @{ src = "/images/projects/osama-house/osama-house-dining.jpg"; caption = "TV Lounge — Marble media wall, slatted timber panelling &amp; lit display shelves" },
+      @{ src = "/images/projects/osama-house/osama-house-master-suite.jpg"; caption = "Formal Dining Room — Timber dining table, linear pendant light &amp; full-height curtains" }
     )
   },
   @{
@@ -127,7 +127,7 @@ $projects = @(
     location = "Swat, Khyber Pakhtunkhwa (KPK)"
     scope = "Facade Redesign, Multi-Level Spatial Flow, Custom Brass Millwork &amp; Lighting"
     status = "Completed Commercial Flagship"
-    relatedLink = @{ href = "/services#interiors"; label = "Turnkey Commercial Interior Architecture" }
+    relatedLink = @{ href = "/interior-designer-islamabad"; label = "Turnkey Commercial Interior Architecture" }
     cityLink = @{ href = "/architects-islamabad"; label = "Headquarters: F-11 Markaz, Islamabad" }
     lead = "A multi-storey commercial flagship in Swat, KPK uniting a luxury beauty salon, professional training academy, and client espresso bar inside a calm, sculptural micro-cement and brushed-brass architectural envelope."
     narrative = @(

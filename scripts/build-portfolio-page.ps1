@@ -218,7 +218,7 @@ $html = @'
             </div>
             <div class="work-actions">
               <a href="/projects/office-g9-markaz-islamabad" class="btn btn-dark">Explore Case Study &rarr;</a>
-              <a href="/architects-islamabad" class="btn btn-line">Islamabad Practice</a>
+              <a href="/interior-designer-islamabad" class="btn btn-line">Interior Design</a>
             </div>
           </div>
         </article>
