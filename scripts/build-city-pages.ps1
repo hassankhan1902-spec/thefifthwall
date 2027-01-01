@@ -299,7 +299,7 @@ $faqLd
         <h2 class="section-title">Architecture, Interiors &amp; Turnkey Delivery</h2>
         <div class="svc-grid">
           <a href="/services#architecture" class="svc-card"><h3>Architectural Planning &amp; Permits</h3><p>Concept design, site planning, and approval-ready submission drawings for $($c.city) authorities.</p></a>
-          <a href="/services#interiors" class="svc-card"><h3>Luxury Interior Architecture</h3><p>Space planning, material palettes, ceilings, lighting and complete interior fit-out.</p></a>
+          <a href="/interior-designer-islamabad" class="svc-card"><h3>Luxury Interior Design</h3><p>Space planning, material palettes, ceilings, lighting and complete interior fit-out.</p></a>
           <a href="/services#visualization" class="svc-card"><h3>Photorealistic 3D Renders</h3><p>See your home before construction starts, with exterior and interior CGI.</p></a>
           <a href="/services#landscape" class="svc-card"><h3>Landscape &amp; Terraces</h3><p>Courtyards, lawns, hardscape and outdoor lighting designed alongside the architecture.</p></a>
           <a href="/services#furniture" class="svc-card"><h3>Bespoke Millwork &amp; Furniture</h3><p>Custom joinery, wardrobes, kitchens and built-ins detailed to your spaces.</p></a>

@@ -40,6 +40,7 @@
 - [Full Technical Briefing for LLMs](https://thefifthwall.pk/llms-full.txt): Complete case-study summaries and Pakistan building byelaw/engineering notes.
 
 ## Regional & Plot-Size Guides
+- [Interior Designer in Islamabad](https://thefifthwall.pk/interior-designer-islamabad): Interior design for homes, offices and salons, from space planning to turnkey fit-out, with a room-by-room gallery.
 - [Architects in Islamabad](https://thefifthwall.pk/architects-islamabad): CDA sectors (E-7, F-6 to F-11, G-9 to G-11), DHA Islamabad, Naval Anchorage, Bahria Town & Gulberg Greens.
 - [Architects in Rawalpindi](https://thefifthwall.pk/architects-rawalpindi): RDA, Bahria Town Phase 1–8, DHA Phase 1–2, Askari & Cantonment Boards.
 - [Architects in Lahore](https://thefifthwall.pk/architects-lahore): DHA Lahore, Bahria Town Lahore, Gulberg, Model Town, Lake City & LDA-compliant design packages.
